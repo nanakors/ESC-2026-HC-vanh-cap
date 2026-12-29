@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Định nghĩa Toàn cầu lần thứ 5 về Nhồi máu Cơ tim (2026) — ESC / ACC / AHA / WHF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-red: #b91c1c;
+      --accent-red-dark: #881337;
+      --accent-red-soft: #fef2f2;
+      --accent-red-border: rgba(185, 28, 28, 0.25);
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: rgba(15, 118, 110, 0.28);
+      --navy: #1e3a5f;
+      --navy-soft: #eff6ff;
+      --navy-border: rgba(30, 58, 95, 0.25);
+      --border-light: #e2e8f0;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-sidebar: 0 6px 24px rgba(15, 23, 42, 0.07);
+      --radius-card: 14px;
+      --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .mobile-toc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .mobile-progress-track {
+      width: 84px;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mobile-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-red);
+      border-radius: 999px;
+      transition: width 0.15s ease-out;
+    }
+
+    .page-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: grid;
+      grid-template-columns: 295px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sidebar);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 48px);
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sidebar-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 15px;
+      border-radius: 3px;
+      background: var(--accent-red);
+    }
+
+    .progress-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+      border: 1px solid var(--accent-red-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #dc2626, #991b1b);
+      border-radius: 999px;
+      transition: width 0.12s ease-out;
+    }
+
+    .toc-nav {
+      padding: 12px 12px 18px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .toc-nav::-webkit-scrollbar { width: 5px; }
+    .toc-nav::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-item { margin: 2px 0; }
+
+    .toc-link {
+      display: block;
+      padding: 6px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.3px;
+      line-height: 1.4;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover { background: #f8fafc; color: var(--accent-red); }
+    .toc-link.sub { padding-left: 24px; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+    .toc-link.active {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      font-weight: 700;
+      border-left-color: var(--accent-red);
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .title-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      border-top: 5px solid var(--accent-red);
+      padding: 34px 38px 30px;
+    }
+
+    .doc-category {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+      border: 1px solid var(--accent-red-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .doc-title {
+      margin: 0 0 12px;
+      font-size: 31px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--accent-red);
+      letter-spacing: -0.015em;
+    }
+
+    .doc-subtitle {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .endorsement-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .endorse-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--navy-soft);
+      border: 1px solid var(--navy-border);
+      padding: 4px 11px;
+      border-radius: 6px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    .meta-block strong { color: var(--text-primary); }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 6px;
+    }
+
+    .contact-links a {
+      color: var(--accent-red);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(185, 28, 28, 0.4);
+      transition: border-color 0.15s;
+    }
+
+    .contact-links a:hover { border-bottom-style: solid; color: var(--accent-red-dark); }
+
+    .content-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      padding: 32px 38px;
+    }
+
+    .content-card h2 {
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent-red-soft);
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--accent-red);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .content-card h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .content-card h3 { margin: 26px 0 12px; font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--navy); }
+    .content-card h4 { margin: 20px 0 8px; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--text-primary); }
+
+    .content-card > p,
+    .content-card .prose p {
+      margin: 0 0 14px;
+      text-indent: 1.8em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .content-card p.no-indent { text-indent: 0; }
+    .content-card ul, .content-card ol { margin: 10px 0 16px; padding-left: 24px; }
+    .content-card li { margin-bottom: 7px; text-align: justify; }
+    .content-card li ul { margin-top: 6px; margin-bottom: 6px; }
+
+    sup.ref { font-size: 0.72em; color: var(--accent-red); font-weight: 600; margin-left: 1px; }
+
+    .guideline-box {
+      margin: 22px 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent-red-border);
+      background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(185, 28, 28, 0.05);
+    }
+
+    .guideline-box-header {
+      background: var(--accent-red);
+      color: #ffffff;
+      padding: 11px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .guideline-box-body { padding: 16px 20px; font-size: 14.8px; line-height: 1.68; }
+    .guideline-box-body p { margin: 0 0 10px; text-indent: 0 !important; text-align: left; }
+    .guideline-box-body p:last-child, .guideline-box-body ul:last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      margin: 22px 0;
+      border-radius: 11px;
+      border: 1px solid var(--border-light);
+      overflow-x: auto;
+      background: #ffffff;
+    }
+
+    .table-caption {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+    th {
+      background: #f1f5f9;
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 2px solid #cbd5e1;
+      vertical-align: top;
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #fafbfd; }
+
+    .table-footnote {
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      font-size: 12.8px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .figure-card {
+      margin: 24px 0;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: #fafbfd;
+      padding: 20px 22px;
+    }
+
+    .figure-title { font-size: 14.5px; font-weight: 700; color: var(--accent-red); margin-bottom: 14px; }
+    .figure-caption {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13.2px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      text-indent: 0 !important;
+    }
+
+    .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .pillar {
+      border-radius: 10px;
+      padding: 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pillar.primary { border-top: 4px solid var(--accent-red); }
+    .pillar.secondary { border-top: 4px solid var(--teal); }
+    .pillar.procedure { border-top: 4px solid var(--navy); }
+    .pillar-head { font-weight: 700; font-size: 15px; }
+    .pillar.primary .pillar-head { color: var(--accent-red); }
+    .pillar.secondary .pillar-head { color: var(--teal); }
+    .pillar.procedure .pillar-head { color: var(--navy); }
+    .pillar p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); text-indent: 0 !important; text-align: left !important; }
+
+    .flow-diagram { display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+    .flow-step { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 11px 14px; }
+    .flow-step-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+    .flow-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .flow-node { border-radius: 8px; padding: 10px 12px; background: #f8fafc; border: 1px solid #cbd5e1; }
+    .flow-node.red { background: var(--accent-red-soft); border-color: var(--accent-red-border); color: #7f1d1d; }
+    .flow-node.teal { background: var(--teal-soft); border-color: var(--teal-border); color: #134e4a; }
+    .flow-node.navy { background: var(--navy-soft); border-color: var(--navy-border); color: #1e3a5f; }
+    .flow-node.gray { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+    .flow-arrow { text-align: center; color: var(--text-muted); font-weight: 700; font-size: 14px; line-height: 1; }
+
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .mini-card { background: #ffffff; border: 1px solid var(--border-light); border-radius: 9px; padding: 11px 13px; font-size: 13.4px; line-height: 1.5; }
+    .code-tag { display: inline-block; font-size: 11.8px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--accent-red-soft); color: var(--accent-red); margin-bottom: 5px; }
+    .code-tag.navy { background: var(--navy-soft); color: var(--navy); }
+    .code-tag.teal { background: var(--teal-soft); color: var(--teal); }
+
+    details.info-accordion { margin: 14px 0; border: 1px solid var(--border-light); border-radius: 10px; background: #f8fafc; overflow: hidden; }
+    details.info-accordion summary {
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.info-accordion summary::after { content: "▾"; font-size: 15px; color: var(--accent-red); transition: transform 0.2s; }
+    details.info-accordion[open] summary::after { transform: rotate(180deg); }
+    .accordion-body { padding: 14px 18px 16px; background: #ffffff; border-top: 1px solid var(--border-light); font-size: 14px; line-height: 1.65; }
+
+    .abbr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 6px 18px; font-size: 13.5px; }
+    .abbr-item strong { color: var(--accent-red); display: inline-block; min-width: 72px; }
+
+    .keyword-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .keyword-chip { font-size: 12.5px; background: #f1f5f9; color: var(--text-secondary); padding: 3px 10px; border-radius: 999px; border: 1px solid #e2e8f0; }
+
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; }
+    .back-to-top:hover { transform: translateY(-2px); background: var(--accent-red-dark); }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 140; }
+    .sidebar-overlay.open { display: block; }
+    .sidebar-close-btn { display: none; background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; padding: 0 4px; }
+
+    @media (max-width: 1024px) {
+      .mobile-topbar { display: flex; }
+      .page-wrapper { grid-template-columns: 1fr; padding: 18px 16px 56px; gap: 18px; }
+      .sidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        width: 300px; max-width: 86vw; max-height: 100vh;
+        border-radius: 0 14px 14px 0;
+        z-index: 150;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close-btn { display: inline-block; }
+      .title-card, .content-card { padding: 24px 20px; }
+      .doc-title { font-size: 24px; }
+      .pillar-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .content-card > p, .content-card .prose p { text-indent: 1.4em; text-align: left; }
+      .content-card h2 { font-size: 19px; }
+      .doc-title { font-size: 21px; }
+    }
+
+    @media print {
+      .sidebar, .mobile-topbar, .back-to-top { display: none !important; }
+      .page-wrapper { display: block; padding: 0; }
+      .content-card, .title-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <button class="mobile-toc-btn" id="mobileTocBtn" aria-label="Mở mục lục">☰ Mục lục</button>
+    <div class="mobile-progress-wrap">
+      <div class="mobile-progress-track">
+        <div class="mobile-progress-fill" id="mobileProgressFill"></div>
+      </div>
+      <span id="mobileProgressText">0%</span>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="page-wrapper">
+    <aside class="sidebar" id="sidebar" aria-label="Mục lục tài liệu">
+      <div class="sidebar-header">
+        <div class="sidebar-title-row">
+          <div class="sidebar-title">NỘI DUNG</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="progress-badge" id="progressText">0%</span>
+            <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Đóng mục lục">✕</button>
+          </div>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+      <nav class="toc-nav">
+        <ul class="toc-list" id="tocList">
+          <li class="toc-item"><a class="toc-link" href="#front-matter">Thông tin chung &amp; Chữ viết tắt</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-1">1. Tóm tắt điều hành</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-2">2. Bối cảnh</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-3">3. Mục tiêu</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-4">4. Những điểm mới</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-5">5. Định nghĩa nhồi máu cơ tim</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-6">6. Tổn thương cơ tim cấp &amp; mạn</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-6-1">6.1. Tổn thương cơ tim cấp</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-6-2">6.2. Tổn thương cơ tim mạn tính</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-7">7. Phân loại nhồi máu cơ tim</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-7-1">7.1. Cách tiếp cận phân loại</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-7-2">7.2. Phân loại lâm sàng NMCT</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-7-2-1">7.2.1. NMCT nguyên phát</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-7-2-2">7.2.2. NMCT thứ phát</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-7-2-3">7.2.3. NMCT liên quan thủ thuật</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-8">8. Chẩn đoán NMCT sau đột tử</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-9">9. NMCT thầm lặng / chưa nhận diện</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-10">10. Đau thắt ngực không ổn định</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-11">11. MINOCA</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-12">12. Triệu chứng của NMCT</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-13">13. Điện tâm đồ (ECG)</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-14">14. Dấu ấn sinh học tim</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-14-1">14.1. Troponin tim</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-14-2">14.2. Dấu ấn thay thế</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-15">15. Hình ảnh mạch vành &amp; tim</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-15-1">15.1. Chẩn đoán hình ảnh xâm lấn</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-15-2">15.2. Chẩn đoán hình ảnh không xâm lấn</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-16">16. Các tình huống đặc biệt</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-16-1">16.1. NMCT tái phát</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-16-2">16.2. Suy tim</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-16-3">16.3. Bệnh thận mạn tính (CKD)</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-16-4">16.4. Bệnh lý nguy kịch (ICU)</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-16-5">16.5. Phẫu thuật ngoài tim</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-16-6">16.6. Can thiệp tim cấu trúc</a></li>
+          <li class="toc-item"><a class="toc-link sub" href="#sec-16-7">16.7. Tim mạch – Ung thư</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-17">17. Người bệnh &amp; Dự phòng thứ phát</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-18">18. Y tế công cộng &amp; Mã ICD-11</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-19">19. Cơ sở nguồn lực hạn chế</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-20">20. Ý nghĩa đối với nghiên cứu</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-21">21–24. Bằng chứng, Tác giả &amp; Phụ lục</a></li>
+          <li class="toc-item"><a class="toc-link" href="#sec-25">25. Tài liệu tham khảo</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="title-card" id="front-matter">
+        <div class="doc-category">KHUYẾN CÁO ESC • TÀI LIỆU ĐỒNG THUẬN LIÊN HỘI ESC / ACC / AHA / WHF (2026)</div>
+        <h1 class="doc-title">Định nghĩa Toàn cầu lần thứ 5 về Nhồi máu Cơ tim (2026)</h1>
+        <p class="doc-subtitle">
+          Thay mặt Nhóm Đặc nhiệm Liên kết của Hội Tim mạch học Châu Âu (ESC) / Trường môn Tim mạch Hoa Kỳ (ACC) / Hiệp hội Tim mạch Hoa Kỳ (AHA) / Liên đoàn Tim mạch Thế giới (WHF) về Định nghĩa Toàn cầu Nhồi máu Cơ tim
+        </p>
+
+        <div class="endorsement-badges">
+          <span class="endorse-pill">Thông qua bởi EACTS &amp; STS</span>
+          <span class="endorse-pill">Khẳng định giá trị bởi SCAI</span>
+          <span class="endorse-pill">European Heart Journal (2026) 47, 5911–5958</span>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-block">
+            <strong>Tác giả / Thành viên Nhóm Đặc nhiệm:</strong>
+            Nicholas L. Mills*† (Chủ tịch ESC, Vương quốc Anh), L. Kristin Newby*† (Đồng Chủ tịch ACC/AHA, Hoa Kỳ), Sarah Zaman*† (Đồng Chủ tịch WHF, Úc), Wael A. Almahmeed (UAE), Chiara Bucciarelli-Ducci (Vương quốc Anh), Monica M. Colvin (Hoa Kỳ), George D. Dangas (Hoa Kỳ), Holli A. DeVon (Hoa Kỳ), Rohan Dharmakumar (Hoa Kỳ), Thomas A. Gaziano (Hoa Kỳ), Derek J. Hausenloy (Singapore), Mohamed Jeilan (Kenya), Konstantinos C. Koskinas (Thụy Sĩ), Bertil Lindahl (Thụy Điển), Zuzana Motovska (Cộng hòa Séc), Maria Rubini Gimenez (Tây Ban Nha), Ana María Salvati (Argentina), Jacqueline E. Tamis-Holland (Hoa Kỳ), và Nhóm Cố vấn Tài liệu Định nghĩa Toàn cầu ESC/ACC/AHA/WHF.
+            <br /><small style="color:var(--text-muted);">† Chủ tịch và hai Đồng Chủ tịch đóng góp ngang nhau cho tài liệu và là đồng tác giả liên hệ.</small>
+          </div>
+
+          <div class="meta-block">
+            <strong>Liên hệ tác giả &amp; Nguồn xuất bản gốc:</strong>
+            <div class="contact-links">
+              <a href="https://doi.org/10.1093/eurheartj/ehag101" target="_blank" rel="noopener">DOI: 10.1093/eurheartj/ehag101</a>
+              <a href="mailto:nick.mills@ed.ac.uk">Nicholas L. Mills (nick.mills@ed.ac.uk)</a>
+              <a href="mailto:kristin.newby@duke.edu">L. Kristin Newby (kristin.newby@duke.edu)</a>
+              <a href="mailto:sarah.zaman@sydney.edu.au">Sarah Zaman (sarah.zaman@sydney.edu.au)</a>
+              <a href="https://www.escardio.org/Guidelines" target="_blank" rel="noopener">ESC Guidelines</a>
+              <a href="mailto:journals.permissions@oup.com">Bản quyền (OUP)</a>
+            </div>
+          </div>
+
+          <div class="meta-block">
+            <strong>Từ khóa:</strong>
+            <div class="keyword-list">
+              <span class="keyword-chip">Định nghĩa toàn cầu</span>
+              <span class="keyword-chip">Tài liệu đồng thuận chuyên gia</span>
+              <span class="keyword-chip">Nhồi máu cơ tim</span>
+              <span class="keyword-chip">Nhồi máu cơ tim nguyên phát</span>
+              <span class="keyword-chip">Nhồi máu cơ tim thứ phát</span>
+              <span class="keyword-chip">Nhồi máu cơ tim liên quan thủ thuật</span>
+              <span class="keyword-chip">Troponin tim</span>
+              <span class="keyword-chip">Troponin tim siêu nhạy</span>
+              <span class="keyword-chip">Tổn thương cơ tim cấp</span>
+              <span class="keyword-chip">Tổn thương cơ tim mạn tính</span>
+              <span class="keyword-chip">Nhồi máu cơ tim chưa nhận diện</span>
+              <span class="keyword-chip">Đau thắt ngực không ổn định</span>
+              <span class="keyword-chip">Nhồi máu cơ tim tái phát</span>
+              <span class="keyword-chip">Hình ảnh học mạch vành &amp; tim</span>
+              <span class="keyword-chip">Hội chứng Takotsubo</span>
+              <span class="keyword-chip">MINOCA</span>
+              <span class="keyword-chip">ICD-11</span>
+            </div>
+          </div>
+        </div>
+
+        <details class="info-accordion">
+          <summary>Bảng chữ viết tắt và thuật ngữ (Abbreviations and acronyms)</summary>
+          <div class="accordion-body">
+            <div class="abbr-grid">
+              <div class="abbr-item"><strong>ACC</strong> Trường môn Tim mạch Hoa Kỳ</div>
+              <div class="abbr-item"><strong>ACS</strong> Hội chứng mạch vành cấp</div>
+              <div class="abbr-item"><strong>AHA</strong> Hiệp hội Tim mạch Hoa Kỳ</div>
+              <div class="abbr-item"><strong>AI</strong> Trí tuệ nhân tạo</div>
+              <div class="abbr-item"><strong>CAD</strong> Bệnh động mạch vành</div>
+              <div class="abbr-item"><strong>CABG</strong> Phẫu thuật bắc cầu nối động mạch vành</div>
+              <div class="abbr-item"><strong>CCTA</strong> Chụp cắt lớp vi tính động mạch vành</div>
+              <div class="abbr-item"><strong>CK-MB</strong> Đồng enzym Creatine kinase-MB</div>
+              <div class="abbr-item"><strong>CKD</strong> Bệnh thận mạn tính</div>
+              <div class="abbr-item"><strong>CMR</strong> Cộng hưởng từ tim</div>
+              <div class="abbr-item"><strong>cMyC</strong> Protein C gắn myosin tim</div>
+              <div class="abbr-item"><strong>CT</strong> Chụp cắt lớp vi tính</div>
+              <div class="abbr-item"><strong>ECG</strong> Điện tâm đồ</div>
+              <div class="abbr-item"><strong>eGFR</strong> Mức lọc cầu thận ước tính</div>
+              <div class="abbr-item"><strong>ESC</strong> Hội Tim mạch học Châu Âu</div>
+              <div class="abbr-item"><strong>FFR</strong> Phân suất dự trữ lưu lượng vành</div>
+              <div class="abbr-item"><strong>ICD</strong> Phân loại Bệnh tật Quốc tế</div>
+              <div class="abbr-item"><strong>iFR</strong> Tỷ lệ không sóng tức thời</div>
+              <div class="abbr-item"><strong>IVUS</strong> Siêu âm nội mạch</div>
+              <div class="abbr-item"><strong>LBBB</strong> Block nhánh trái</div>
+              <div class="abbr-item"><strong>LGE</strong> Ngấm thuốc gadolinium muộn</div>
+              <div class="abbr-item"><strong>LMICs</strong> Các nước thu nhập thấp và trung bình</div>
+              <div class="abbr-item"><strong>MINOCA</strong> Tổn thương cơ tim với ĐMV không tắc nghẽn</div>
+              <div class="abbr-item"><strong>MINS</strong> Tổn thương cơ tim sau phẫu thuật ngoài tim</div>
+              <div class="abbr-item"><strong>NSTEMI</strong> NMCT không ST chênh lên</div>
+              <div class="abbr-item"><strong>OCT</strong> Chụp cắt lớp kết quang nội mạch</div>
+              <div class="abbr-item"><strong>PCI</strong> Can thiệp động mạch vành qua da</div>
+              <div class="abbr-item"><strong>PET</strong> Chụp cắt lớp phát xạ positron</div>
+              <div class="abbr-item"><strong>PMI</strong> Tổn thương cơ tim chu phẫu</div>
+              <div class="abbr-item"><strong>RFR</strong> Tỷ lệ toàn chu kỳ lúc nghỉ</div>
+              <div class="abbr-item"><strong>SCAD</strong> Bóc tách động mạch vành tự phát</div>
+              <div class="abbr-item"><strong>SPECT</strong> Chụp cắt lớp phát xạ đơn photon</div>
+              <div class="abbr-item"><strong>STEMI</strong> NMCT có ST chênh lên</div>
+              <div class="abbr-item"><strong>TAVI</strong> Thay van động mạch chủ qua ống thông</div>
+              <div class="abbr-item"><strong>UDMI</strong> Định nghĩa Toàn cầu Nhồi máu Cơ tim</div>
+              <div class="abbr-item"><strong>URL</strong> Giới hạn tham chiếu trên</div>
+              <div class="abbr-item"><strong>WHF</strong> Liên đoàn Tim mạch Thế giới</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="info-accordion">
+          <summary>Tuyên bố miễn trừ trách nhiệm, Bản quyền &amp; Hội đồng phản biện</summary>
+          <div class="accordion-body">
+            <p class="no-indent"><strong>Đồng xuất bản:</strong> Bài báo này được đồng xuất bản trên các tạp chí <em>European Heart Journal</em>, <em>Journal of the American College of Cardiology</em>, <em>Circulation</em> và <em>Global Heart</em>. © 2026 ESC, ACC, AHA và WHF.</p>
+            <p class="no-indent"><strong>Hội đồng phản biện tài liệu (Document Reviewers):</strong> Borja Ibanez (Điều phối viên Phản biện ESC, Tây Ban Nha), Elliott Antman (Điều phối viên Phản biện ACC/AHA, Hoa Kỳ), Junbo Ge (Điều phối viên Phản biện WHF, Trung Quốc), Tayo Addo (Hoa Kỳ), Junya Ako (Nhật Bản), Mirvat Alasnag (Ả Rập Xê Út), Rasha Al-Lamee (Vương quốc Anh), Paulo R. A. Caramori (Brazil), Mauricio G. Cohen (Hoa Kỳ), Victoria Delgado (Tây Ban Nha), Bernard Dennis (Hoa Kỳ), Sigrun Halvorsen (Na Uy), Julie Harris (Vương quốc Anh), Milosz J. Jaguszewski (Ba Lan), Hani Jneid (Hoa Kỳ), Hugo Katus (Đức), Milan Milojevic¹ (Serbia/Thụy Sĩ — đại diện EACTS), Michelle O’Donoghue (Hoa Kỳ), Julie Redfern (Úc), Joseph F. Sabik III² (Hoa Kỳ — đại diện STS), Clara Saldarriaga (Colombia) và Nizal Sarrafzadegan (Iran/Canada).</p>
+            <p class="no-indent"><strong>Tuyên bố miễn trừ trách nhiệm:</strong> Tài liệu Định nghĩa Toàn cầu ESC/ACC/AHA/WHF này phản ánh quan điểm của ESC, ACC, AHA và WHF, không thay thế trách nhiệm cá nhân của thầy thuốc trong việc đưa ra các quyết định phù hợp với từng người bệnh cụ thể và tuân thủ các quy định y tế hiện hành.</p>
+            <p class="no-indent" style="margin-bottom:0;"><strong>Quyền sử dụng:</strong> Xuất bản phục vụ mục đích cá nhân và giáo dục, không dùng cho mục đích thương mại.</p>
+          </div>
+        </details>
+      </header>
+
+      <!-- Section 1 -->
+      <section class="content-card" id="sec-1">
+        <h2><span class="sec-num">1</span> Tóm tắt điều hành</h2>
+        <p>Định nghĩa Toàn cầu lần thứ 5 về Nhồi máu Cơ tim (UDMI) cập nhật hệ thống phân loại nhằm phản ánh chính xác hơn cơ chế sinh lý bệnh nền, đồng bộ với quá trình đánh giá lâm sàng người bệnh và tích hợp các tiêu chuẩn chẩn đoán khách quan. Hệ thống phân loại mới công nhận nhồi máu cơ tim xảy ra trong ba bối cảnh lâm sàng. Thứ nhất, nhồi máu cơ tim có thể khởi phát tự phát do một bệnh lý động mạch vành cấp tính (<strong>nhồi máu cơ tim nguyên phát</strong>). Mặc dù đa số trường hợp là do huyết khối trên nền xơ vữa (atherothrombosis), các bệnh lý động mạch vành cấp tính khác có thể được xác định nhờ chẩn đoán hình ảnh mạch vành và thăm dò chức năng. Thứ hai, nhồi máu cơ tim có thể phát sinh từ một bệnh cảnh cấp tính khác gây mất cân bằng cung – cầu oxy cơ tim (<strong>nhồi máu cơ tim thứ phát</strong>). Trong bối cảnh này, các tiêu chuẩn khách quan được đề xuất nhằm định hướng việc sử dụng chẩn đoán hình ảnh tim và mạch vành xâm lấn hoặc không xâm lấn, thúc đẩy chẩn đoán nhất quán và định hướng điều trị. Thứ ba, nhồi máu cơ tim có thể xảy ra như một biến chứng của các thủ thuật tim mạch qua da hoặc phẫu thuật tim (<strong>nhồi máu cơ tim liên quan đến thủ thuật</strong>). Chẩn đoán nhồi máu cơ tim liên quan đến thủ thuật không phụ thuộc vào các ngưỡng dấu ấn sinh học tim đơn thuần và áp dụng tương đương cho cả thủ thuật qua da lẫn phẫu thuật.</p>
+        <p>Trong từng bối cảnh lâm sàng trên, tài liệu cung cấp hướng dẫn chi tiết về diễn giải triệu chứng và dấu hiệu thiếu máu cục bộ cơ tim, dấu ấn sinh học tim và chẩn đoán hình ảnh. Sự đồng bộ hóa phân loại nhồi máu cơ tim với mã Phân loại Bệnh tật Quốc tế lần thứ 11 (ICD-11), việc phân biệt với tổn thương cơ tim, cũng như ý nghĩa đối với người bệnh, y tế công cộng và nghiên cứu đều được thảo luận thấu đáo. Việc áp dụng hệ thống phân loại này trong thực hành lâm sàng và nghiên cứu được kỳ vọng sẽ đảm bảo chẩn đoán nhồi máu cơ tim mang lại ý nghĩa thiết thực cho cả người bệnh lẫn bác sĩ lâm sàng với định hướng chăm sóc rõ ràng trên mọi tuyến y tế.</p>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="content-card" id="sec-2">
+        <h2><span class="sec-num">2</span> Bối cảnh</h2>
+        <p>Định nghĩa Toàn cầu lần thứ 5 về Nhồi máu Cơ tim (UDMI lần 5) là tuyên bố đồng thuận chung của Hội Tim mạch học Châu Âu (ESC), Trường môn Tim mạch Hoa Kỳ (ACC), Hiệp hội Tim mạch Hoa Kỳ (AHA) và Liên đoàn Tim mạch Thế giới (WHF). Đây là tài liệu đồng thuận chuyên gia và cần được áp dụng kết hợp với các hướng dẫn thực hành lâm sàng quốc gia và khu vực.<sup class="ref">1–3</sup> Tài liệu được biên soạn bởi một nhóm đặc nhiệm toàn cầu gồm các chuyên gia đa chuyên ngành đại diện cho 12 quốc gia trên 5 châu lục, trải qua quá trình phản biện độc lập bởi hội đồng 18 thành viên do các hiệp hội nói trên lựa chọn, cùng với đại diện người bệnh và đại diện của Hiệp hội Phẫu thuật Tim – Lồng ngực Châu Âu (EACTS), Hiệp hội Phẫu thuật Lồng ngực (STS), Ủy ban Hướng dẫn Thực hành Lâm sàng và các Hội Tim mạch Quốc gia thuộc ESC. Sau quá trình biên soạn và phản biện này, tài liệu đã được phê duyệt xuất bản.</p>
+        <p>Công trình của nhóm đặc nhiệm kế thừa thành công của các tuyên bố đồng thuận trước đây vốn đã chuẩn hóa đáng kể việc chẩn đoán nhồi máu cơ tim trên toàn cầu. Nhóm đặc nhiệm quốc tế đầu tiên định nghĩa chẩn đoán nhồi máu cơ tim được Tổ chức Y tế Thế giới (WHO) thành lập năm 1979, khi chẩn đoán dựa trên triệu chứng, tiêu chuẩn điện tâm đồ và men tim nhưng chưa bao gồm chụp mạch vành.<sup class="ref">4</sup> Định nghĩa này được cập nhật năm 2000 do ESC và ACC chủ trì, về sau được xem là định nghĩa toàn cầu lần thứ nhất.<sup class="ref">5</sup> Các bản sửa đổi tiếp theo vào các năm 2007,<sup class="ref">6</sup> 2012<sup class="ref">7</sup> và 2018<sup class="ref">8</sup> trở nên cần thiết khi xét nghiệm troponin tim và chụp mạch vành được sử dụng rộng rãi, đồng thời giải quyết các cơ hội và thách thức từ xét nghiệm troponin tim siêu nhạy cùng những tiến bộ vượt bậc trong chẩn đoán hình ảnh tim. Qua các phiên bản này, UDMI đã khuyến khích thầy thuốc xem xét cơ chế nền của nhồi máu cơ tim và tổn thương cơ tim, thúc đẩy nghiên cứu khoa học và áp dụng tiêu chuẩn chẩn đoán theo giới tính. Nỗ lực khoa học quốc tế quan trọng này sẽ tiếp tục cần cập nhật định kỳ khi có bằng chứng mới.</p>
+        <p>Chẩn đoán nhồi máu cơ tim kịp thời và chính xác có ý nghĩa sống còn vì điều trị giúp cải thiện tỷ lệ sống còn. Nhồi máu cơ tim có thể gây tác động sâu rộng đến sức khỏe tương lai, chất lượng cuộc sống và sinh kế của người bệnh. Nứt vỡ mảng xơ vữa dẫn đến hình thành huyết khối (xơ vữa huyết khối — atherothrombosis) là nguyên nhân chủ yếu gây nhồi máu cơ tim. Tuy nhiên, nhờ khả năng tiếp cận rộng rãi hơn với chụp mạch vành, chẩn đoán hình ảnh nội mạch và thăm dò chức năng, các bệnh lý động mạch vành cấp khác như bóc tách động mạch vành tự phát, thuyên tắc mạch vành và co thắt mạch vành ngày càng được phát hiện nhiều hơn. Dù phương pháp điều trị khác nhau tùy cơ chế nền, cách tiếp cận đánh giá ban đầu đối với người bệnh nghi ngờ nhồi máu cơ tim là tương tự nhau. Song song đó, xét nghiệm troponin tim đã phổ biến rộng rãi ở cả ngoại trú lẫn nội trú, kéo theo việc nhận diện ngày càng nhiều nguyên nhân khác gây tổn thương cơ tim cấp và mạn tính.</p>
+        <p>Một hệ thống phân loại bệnh tật cần có tính ứng dụng lâm sàng cao, áp dụng rộng rãi và định hướng quản lý cũng như tiên lượng. Để đạt mục tiêu đó, phân loại nhồi máu cơ tim phải phản ánh sinh lý bệnh nền bằng các tiêu chuẩn chẩn đoán khách quan, có tính lặp lại và dễ áp dụng nhất quán trong thực hành. Điều này cần thiết để tạo dựng niềm tin và đảm bảo ý nghĩa của chẩn đoán được hiểu rõ bởi cả bác sĩ lẫn người bệnh. Để thúc đẩy áp dụng trong thực tế, cần có bộ mã ICD đồng bộ với phân loại. Đồng thời, hệ thống cũng phải ghi nhận thực tế rằng không phải mọi hệ thống y tế đều có sẵn các phương tiện chẩn đoán hình ảnh tim và mạch vành để xác định cơ chế nền và khẳng định chẩn đoán nhồi máu cơ tim.<sup class="ref">9</sup></p>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="content-card" id="sec-3">
+        <h2><span class="sec-num">3</span> Mục tiêu</h2>
+        <p>Định nghĩa Toàn cầu lần thứ 5 về Nhồi máu Cơ tim cung cấp một định nghĩa và phân loại cập nhật, dựa trên bằng chứng về nhồi máu cơ tim nhằm hỗ trợ chẩn đoán nhất quán trong cả thực hành lâm sàng lẫn nghiên cứu. Một hệ thống phân loại tinh gọn dựa trên sinh lý bệnh nền và bối cảnh lâm sàng được đề xuất, đi kèm các tiêu chuẩn khách quan để định hướng điều trị.</p>
+        <p>Định nghĩa Toàn cầu này được xây dựng bởi Nhóm Đặc nhiệm Liên kết ESC/ACC/AHA/WHF dưới sự bảo trợ của Ủy ban Hướng dẫn Thực hành Lâm sàng ESC, tuân thủ các quy trình chuẩn của ESC được các hiệp hội tham gia thống nhất, được thông qua bởi EACTS và STS, và được SCAI khẳng định giá trị. Nhóm Đặc nhiệm đã phối hợp chặt chẽ với Tổ chức Y tế Thế giới (WHO) về hệ thống phân loại lâm sàng và đề xuất các mã ICD-11 (đang được Ủy ban Tư vấn Phân loại và Thống kê thuộc Hệ thống Phân loại Quốc tế WHO xem xét tại thời điểm xuất bản). Tóm tắt các nghiên cứu trích dẫn hỗ trợ tuyên bố này được trình bày trong Bảng Bằng chứng trực tuyến bổ sung.</p>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="content-card" id="sec-4">
+        <h2><span class="sec-num">4</span> Những điểm mới</h2>
+        <p>Hệ thống phân loại nhồi máu cơ tim trong UDMI lần 3 và mở rộng trong UDMI lần 4 là những bước tiến lớn, song một số khía cạnh vẫn khó áp dụng nhất quán trong thực hành. Điều này đặc biệt đúng khi nhồi máu cơ tim xuất phát từ một bệnh lý cấp tính khác hoặc một quá trình bệnh lý mạch vành không phải xơ vữa huyết khối (trước đây là típ 2), hoặc xảy ra sau can thiệp mạch vành (trước đây là típ 4a–c) hay phẫu thuật tim (trước đây là típ 5).</p>
+        <p>Một phân loại lâm sàng mới về nhồi máu cơ tim được đề xuất (Hình 1) dựa trên sinh lý bệnh, đồng bộ với quy trình đánh giá lâm sàng và được hỗ trợ bởi các tiêu chuẩn chẩn đoán khách quan. Các cập nhật chủ chốt so với UDMI lần 4 được tóm tắt trong Bảng 1.</p>
+        <p class="no-indent"><strong>Các khái niệm mới hoặc được cập nhật:</strong></p>
+        <ul>
+          <li><strong>Tinh chỉnh tiêu chuẩn tổn thương cơ tim cấp và mạn tính</strong> và thảo luận sâu cơ chế nền (xem Mục 6). Sử dụng giới hạn tham chiếu trên (URL) bách phân vị thứ 99 đặc hiệu theo giới tính cho troponin tim để định nghĩa tổn thương cơ tim, nhằm tránh sai lệch hệ thống và tình trạng bỏ sót chẩn đoán nhồi máu cơ tim cũng như các bệnh tim khác liên quan đến tổn thương cơ tim ở nữ giới.</li>
+          <li><strong>Thay thế hoàn toàn phân loại theo số thứ tự trước đây.</strong> Nhồi máu cơ tim nay được phân loại thành một trong ba thể lâm sàng:
+            <ul>
+              <li><strong>Nhồi máu cơ tim nguyên phát (Primary myocardial infarction):</strong> khởi phát tự phát do một bệnh lý động mạch vành cấp tính nguyên phát.</li>
+              <li><strong>Nhồi máu cơ tim thứ phát (Secondary myocardial infarction):</strong> hậu quả của mất cân bằng cung – cầu oxy cơ tim do một bệnh lý cấp tính khác.</li>
+              <li><strong>Nhồi máu cơ tim liên quan đến thủ thuật (Procedure-related myocardial infarction):</strong> xảy ra như một biến chứng của thủ thuật tim mạch qua da hoặc phẫu thuật tim.</li>
+            </ul>
+          </li>
+          <li><strong>Nhồi máu cơ tim nguyên phát</strong> được coi là <em>có khả năng cao (likely)</em> khi triệu chứng hoặc dấu hiệu thiếu máu cục bộ cơ tim cấp và tổn thương cơ tim cấp khởi phát tự phát mà không có bệnh lý cấp tính khác hay thủ thuật tim mạch nào khởi phát. Chẩn đoán được <em>khẳng định (confirmed)</em> và xác định căn nguyên nếu phát hiện xơ vữa huyết khối hoặc một bệnh lý động mạch vành cấp thay thế (xem Mục 7.2.1).</li>
+          <li><strong>Nhồi máu cơ tim thứ phát</strong> được <em>cân nhắc (considered)</em> khi thiếu máu cục bộ cơ tim cấp và tổn thương cơ tim là thứ phát sau một bệnh lý cấp tính khác gây mất cân bằng cung – cầu oxy cơ tim. Chẩn đoán được <em>khẳng định</em> nếu thiếu máu cục bộ là hệ quả của bệnh động mạch vành tắc nghẽn (không có bệnh lý mạch vành cấp) hoặc tổn thương cơ tim gây ra rối loạn vận động vùng mới (hoặc giả định mới) hay mất cơ tim còn sống (xem Mục 7.2.2).</li>
+          <li><strong>Nhồi máu cơ tim liên quan đến thủ thuật</strong> được <em>cân nhắc</em> khi thiếu máu cục bộ cơ tim cấp và tổn thương cơ tim xảy ra do biến chứng của bất kỳ thủ thuật tim mạch nào (qua da hoặc phẫu thuật) trong vòng 30 ngày. Chẩn đoán được <em>khẳng định</em> nếu xác định được biến chứng mạch vành hoặc tổn thương cơ tim gây rối loạn vận động vùng mới (hoặc giả định mới) hay mất cơ tim còn sống. Tuy nhiên, cần có <strong>cả hai yếu tố</strong> (biến chứng mạch vành VÀ rối loạn vận động vùng mới / mất cơ tim còn sống) khi biến chứng xảy ra ngay trong thủ thuật hoặc khi thủ thuật được thực hiện trong bối cảnh nhồi máu cơ tim cấp (xem Mục 7.2.3).</li>
+          <li><strong>Chẩn đoán nhồi máu cơ tim sau đột tử</strong> được thảo luận chi tiết (Mục 8) và các tiêu chuẩn khách quan mới được đưa ra cho <strong>nhồi máu cơ tim thầm lặng hoặc chưa được nhận diện</strong> (Mục 9).</li>
+          <li><strong>Định nghĩa MINOCA được cập nhật</strong> thành <em>“tổn thương cơ tim với động mạch vành không tắc nghẽn” (myocardial injury with non-obstructive coronary arteries)</em>, ghi nhận đây là một chẩn đoán làm việc (working diagnosis) thay vì chẩn đoán cuối cùng (xem Mục 11).</li>
+          <li><strong>Giới thiệu các phác đồ chẩn đoán nhanh</strong> sử dụng xét nghiệm troponin tim siêu nhạy và hướng dẫn cho những lĩnh vực thực hành mà việc diễn giải troponin tim còn nhiều thách thức (xem Mục 14).</li>
+          <li><strong>Bổ sung hướng dẫn mới</strong> cho chẩn đoán nhồi máu cơ tim tại các cơ sở y tế nguồn lực hạn chế (xem Mục 19).</li>
+          <li><strong>Đề xuất hệ thống mã ICD-11</strong> phục vụ thống kê bệnh án bệnh viện và giám sát y tế công cộng đồng bộ với phân loại nhồi máu cơ tim cập nhật (xem Mục 18) nhằm thúc đẩy triển khai và nghiên cứu sâu hơn (xem Mục 20).</li>
+        </ul>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="content-card" id="sec-5">
+        <h2><span class="sec-num">5</span> Định nghĩa nhồi máu cơ tim</h2>
+        <p>Về mặt giải phẫu bệnh, nhồi máu cơ tim được định nghĩa là tình trạng chết tế bào cơ tim do thiếu máu cục bộ kéo dài gây ra bởi sự suy giảm hoặc mất hoàn toàn dòng máu động mạch vành và tổn thương tái tưới máu.<sup class="ref">10,11</sup> Chẩn đoán mô bệnh học đòi hỏi phải giải phẫu tử thi, nhưng chẩn đoán lâm sàng nhồi máu cơ tim có thể được khẳng định thông qua đánh giá phối hợp các đặc điểm lâm sàng, dấu ấn sinh học, điện tâm đồ và chẩn đoán hình ảnh mạch vành hoặc tim. Chẩn đoán lâm sàng đòi hỏi bằng chứng gián tiếp về chết tế bào không hồi phục và xác nhận rằng sự chết tế bào đó là do thiếu máu cục bộ cơ tim. Không có tiêu chuẩn đơn lẻ nào đủ để khẳng định chẩn đoán nhồi máu cơ tim cấp; do đó, cần kết hợp nhiều tiêu chuẩn để cùng làm tăng xác suất nhồi máu cơ tim đã xảy ra.</p>
+        <p>Chẩn đoán lâm sàng nhồi máu cơ tim đòi hỏi bằng chứng <strong>tổn thương cơ tim cấp</strong> (xem Mục 6) kèm theo <strong>một hoặc nhiều tiêu chuẩn sau</strong>: triệu chứng hoặc bằng chứng khác của thiếu máu cục bộ cơ tim cấp bao gồm biến đổi thiếu máu cục bộ mới hoặc sóng Q bệnh lý trên điện tâm đồ (ECG); bằng chứng hình ảnh của một bệnh lý động mạch vành cấp; hoặc mất mới cơ tim còn sống hay rối loạn vận động vùng mới theo kiểu phù hợp với căn nguyên thiếu máu cục bộ.<sup class="ref">8</sup></p>
+        <p>Các tiêu chuẩn này dễ áp dụng hơn khi bệnh cảnh lâm sàng là cảm giác khó chịu vùng ngực khởi phát đột ngột, tự phát mà không có yếu tố thúc đẩy khác, và đánh giá ban đầu cần tuân theo hướng dẫn thực hành lâm sàng.<sup class="ref">1,2</sup> Chẩn đoán thường khá rõ ràng khi người bệnh biểu hiện đau hoặc khó chịu vùng giữa ngực lan tỏa (Mục 12) kèm đoạn ST chênh lên trên ECG (Mục 13). Tuy nhiên, nhiều người bệnh không có triệu chứng kinh điển và ECG thường bình thường hoặc không đủ chẩn đoán thiếu máu cục bộ cơ tim.<sup class="ref">12</sup> Do vậy, ở một tỷ lệ đáng kể trường hợp, chẩn đoán làm việc nhồi máu cơ tim được gợi ý nhờ xét nghiệm dấu ấn sinh học tim (Mục 14). Trong nhóm có tổn thương cơ tim cấp nhưng không có ST chênh lên, chẩn đoán hình ảnh mạch vành hoặc tim sau đó phát hiện một chẩn đoán thay thế ở khoảng 1 trong 20 trường hợp, qua đó loại trừ nhồi máu cơ tim.<sup class="ref">13,14</sup> Chẩn đoán lâm sàng càng thách thức hơn trong các bối cảnh mà tổn thương cơ tim rất phổ biến — như bệnh lý cấp tính nặng hoặc sau thủ thuật tim mạch. Trong những bối cảnh mà nguyên nhân tổn thương cơ tim có thể do thiếu máu cục bộ hoặc không do thiếu máu cục bộ này, cần khuyến khích sử dụng chẩn đoán hình ảnh để khẳng định hoặc loại trừ chẩn đoán nhồi máu cơ tim (Mục 15).</p>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 1 (Minh họa trung tâm): Định nghĩa Toàn cầu lần thứ 5 về Nhồi máu Cơ tim</div>
+          <div class="pillar-grid">
+            <div class="pillar primary">
+              <div class="pillar-head">Nhồi máu cơ tim nguyên phát<br /><small style="font-weight:500;">(Primary myocardial infarction)</small></div>
+              <p>Khởi phát tự phát do xơ vữa huyết khối (atherothrombosis) hoặc một bệnh lý động mạch vành cấp tính thay thế (SCAD, thuyên tắc, co thắt mạch vành, tái hẹp / huyết khối stent / tắc cầu nối &gt;30 ngày).</p>
+            </div>
+            <div class="pillar secondary">
+              <div class="pillar-head">Nhồi máu cơ tim thứ phát<br /><small style="font-weight:500;">(Secondary myocardial infarction)</small></div>
+              <p>Thứ phát sau một bệnh lý cấp tính khác mà sự mất cân bằng cung – cầu oxy bộc lộ bệnh động mạch vành tắc nghẽn hoặc dẫn đến suy giảm chức năng tâm thất mới.</p>
+            </div>
+            <div class="pillar procedure">
+              <div class="pillar-head">Nhồi máu cơ tim liên quan thủ thuật<br /><small style="font-weight:500;">(Procedure-related MI)</small></div>
+              <p>Biến chứng gây tắc mạch vành hoặc cầu nối tức thời kèm suy giảm chức năng tâm thất mới, hoặc suy hỏng stent / cầu nối xuất hiện sau đó trong vòng 30 ngày kể từ thủ thuật tim mạch.</p>
+            </div>
+          </div>
+          <p class="figure-caption"><strong>Chú thích Hình 1:</strong> Nhồi máu cơ tim có thể xảy ra trong ba bối cảnh lâm sàng: tự phát do bệnh lý động mạch vành cấp tính nguyên phát, thứ phát sau một bệnh lý cấp tính khác, hoặc sau một thủ thuật tim mạch.</p>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption">Bảng 1: So sánh Định nghĩa Toàn cầu lần thứ 4 và lần thứ 5 về Nhồi máu Cơ tim</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:30%;">UDMI lần thứ 4 (2018)</th>
+                <th style="width:35%;">UDMI lần thứ 5 (2026) — Điểm mới</th>
+                <th style="width:35%;">Cơ sở lý luận cho sự thay đổi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Phân loại theo số thứ tự: típ 1, 2, 3, 4a, 4b, 4c, 5.</td>
+                <td><strong>Phân loại lâm sàng nhồi máu cơ tim:</strong> nguyên phát, thứ phát, hoặc liên quan đến thủ thuật.</td>
+                <td>Phản ánh sinh lý bệnh nền, đồng bộ với quy trình đánh giá lâm sàng và đảm bảo áp dụng nhất quán.</td>
+              </tr>
+              <tr>
+                <td><strong>NMCT típ 1:</strong> Giới hạn ở xơ vữa huyết khối.</td>
+                <td><strong>NMCT nguyên phát:</strong> Bao gồm mọi bệnh lý động mạch vành cấp: xơ vữa huyết khối; bóc tách ĐMV tự phát (SCAD); thuyên tắc ĐMV; co thắt mạch vành; và tái hẹp, huyết khối stent hoặc tắc cầu nối &gt;30 ngày sau thủ thuật.</td>
+                <td>Ưu tiên độ nhạy để không bỏ sót bất kỳ bệnh lý ĐMV cấp nguyên phát nào. Thúc đẩy chụp mạch vành và thăm dò bổ trợ để khẳng định chẩn đoán và xác định bệnh lý cấp nền bằng mã chẩn đoán mới cho từng cơ chế. Phân loại lại suy hỏng stent/cầu nối muộn là bệnh lý mới phát sinh (<em>de novo</em>), không phải biến chứng thủ thuật.</td>
+              </tr>
+              <tr>
+                <td><strong>NMCT típ 2:</strong> Mất cân bằng cung – cầu oxy cơ tim do:<br />• Bệnh lý ĐMV cấp không phải xơ vữa huyết khối (SCAD, thuyên tắc, co thắt)<br /><em>hoặc</em><br />• Một bệnh lý cấp tính khác có hoặc không có bệnh ĐMV.</td>
+                <td><strong>NMCT thứ phát:</strong> Mất cân bằng cung – cầu oxy cơ tim do một bệnh lý cấp tính khác:<br /><em>và</em><br />• Bệnh ĐMV tắc nghẽn không có bệnh lý ĐMV cấp<br /><em>và/hoặc</em><br />• Rối loạn vận động vùng mới (hoặc giả định mới) hoặc mất cơ tim còn sống.</td>
+                <td>Ưu tiên độ đặc hiệu để phân biệt NMCT với tổn thương cơ tim cấp trong các tình trạng mất cân bằng cung – cầu oxy. Tiêu chuẩn khách quan giúp áp dụng nhất quán trong thực hành và nhận diện nhóm người bệnh mà chẩn đoán mang lại ý nghĩa điều trị cụ thể.</td>
+              </tr>
+              <tr>
+                <td><strong>NMCT típ 3:</strong> Tử vong do tim mà NMCT là nguyên nhân nhiều khả năng nhưng tử vong xảy ra trước khi làm được xét nghiệm chẩn đoán.</td>
+                <td><strong>Loại bỏ thuật ngữ này.</strong> Khi NMCT là nguyên nhân nhiều khả năng gây tử vong, áp dụng phân loại lâm sàng (nguyên phát, thứ phát hoặc liên quan thủ thuật) dựa trên bối cảnh hoặc kết quả sau tử vong.</td>
+                <td>Ít được ứng dụng trong thực hành lâm sàng.</td>
+              </tr>
+              <tr>
+                <td><strong>NMCT típ 4 và típ 5:</strong><br />Típ 4a: troponin &gt;5 lần bách phân vị 99 kèm thiếu máu cục bộ, bằng chứng hình ảnh mất cơ tim sống mới, hoặc biến chứng chụp mạch trong 48 giờ. Típ 4b do huyết khối stent và típ 4c do tái hẹp stent ở bất kỳ thời điểm nào.<br />Típ 5: liên quan CABG; troponin &gt;10 lần bách phân vị 99 kèm sóng Q bệnh lý mới, mất cơ tim sống mới, hoặc tắc cầu nối trên chụp mạch trong 48 giờ.</td>
+                <td><strong>NMCT liên quan đến thủ thuật:</strong> Biến chứng mạch vành trong vòng 30 ngày sau thủ thuật tim mạch gây tổn thương cơ tim cấp kèm ≥1 đặc điểm sau (cần <strong>cả hai</strong> khi biến chứng xảy ra trong thủ thuật hoặc trong bối cảnh NMCT cấp):<br />• Bằng chứng biến chứng mạch vành của can thiệp qua da hoặc phẫu thuật tim<br />• Rối loạn vận động vùng mới (hoặc giả định mới) hoặc mất cơ tim còn sống.</td>
+                <td>Ưu tiên độ đặc hiệu nhằm đảm bảo chẩn đoán có ý nghĩa lâm sàng, dựa trên tiêu chuẩn hình ảnh học tim khách quan. Áp dụng chung tiêu chuẩn chẩn đoán cho mọi thủ thuật tim mạch để so sánh công bằng. Loại trừ suy hỏng stent/cầu nối muộn khỏi biến chứng thủ thuật vì thường phản ánh bệnh lý <em>de novo</em>.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-footnote">UDMI: Định nghĩa Toàn cầu Nhồi máu Cơ tim. © ESC/ACC/AHA/WHF 2026.</div>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="content-card" id="sec-6">
+        <h2><span class="sec-num">6</span> Tổn thương cơ tim cấp và mạn tính</h2>
+        <p>Thuật ngữ <em>tổn thương cơ tim (myocardial injury)</em> được định nghĩa từ UDMI lần 3 là nồng độ troponin tim I hoặc T tăng với ít nhất một giá trị trên giới hạn tham chiếu trên (URL) bách phân vị thứ 99 bất kể nguyên nhân nền.<sup class="ref">7</sup> UDMI lần 4 bổ sung hai thuật ngữ <em>tổn thương cơ tim cấp</em> và <em>tổn thương cơ tim mạn tính</em>.<sup class="ref">8</sup> Cả hai tình trạng này đều phổ biến, song tỷ lệ hiện mắc thay đổi tùy thuộc vào chiến lược chỉ định xét nghiệm<sup class="ref">15</sup> và loại bộ xét nghiệm sử dụng,<sup class="ref">16</sup> trong đó tổn thương cơ tim mạn tính gặp thường xuyên gấp tới 5 lần khi xét nghiệm bằng troponin tim T so với troponin tim I.<sup class="ref">17</sup></p>
+
+        <h3 id="sec-6-1">6.1. Tổn thương cơ tim cấp</h3>
+        <p>Tổn thương cơ tim cấp được định nghĩa là sự tăng và/hoặc giảm nồng độ troponin tim với ít nhất một giá trị vượt trên URL bách phân vị thứ 99 đặc hiệu theo giới tính (Hộp 1). Ngưỡng đặc hiệu theo giới tính là bắt buộc nhằm tránh sai lệch hệ thống và tình trạng bỏ sót chẩn đoán tổn thương cơ tim ở nữ giới (xem Mục 14.1.1).</p>
+
+        <div class="guideline-box">
+          <div class="guideline-box-header">Hộp 1: Tiêu chuẩn tổn thương cơ tim cấp</div>
+          <div class="guideline-box-body">
+            <p><strong>Tổn thương cơ tim cấp</strong> được định nghĩa là sự tăng và/hoặc giảm nồng độ troponin tim I hoặc T với ít nhất một giá trị cao hơn giới hạn tham chiếu trên (URL) bách phân vị thứ 99 đặc hiệu theo giới tính.</p>
+          </div>
+        </div>
+
+        <p>Tổn thương cơ tim cấp có thể do cơ chế thiếu máu cục bộ hoặc không do thiếu máu cục bộ. Khi được chứng minh là do thiếu máu cục bộ, tổn thương cơ tim cấp là dấu hiệu đặc trưng của nhồi máu cơ tim và cần được phân loại là nhồi máu cơ tim nếu thỏa mãn các tiêu chuẩn chẩn đoán. Tuy nhiên, nhiều bệnh lý tim mạch và ngoài tim khác thường đi kèm tổn thương cơ tim cấp mà không có thiếu máu cục bộ cơ tim.<sup class="ref">18</sup> Các cơ chế không do thiếu máu cục bộ bao gồm viêm, đáp ứng stress sinh lý, stress catecholamine, tác nhân độc tim và chấn thương (Bảng 2).</p>
+        <p>Trong một số trường hợp, nhiều cơ chế cùng góp phần gây tổn thương cơ tim cấp, ví dụ trong nhiễm khuẩn huyết (sepsis), khi cả tình trạng viêm và đáp ứng stress sinh lý đều tham gia.<sup class="ref">19</sup> Việc tổn thương cơ tim cấp gây ảnh hưởng thoáng qua hay vĩnh viễn lên chức năng cơ tim phụ thuộc vào mức độ tổn thương và bệnh nền. Ở một số tình trạng tăng troponin tim rõ rệt như hội chứng Takotsubo, rối loạn chức năng thất trái nặng và rối loạn vận động vùng có thể hồi phục hoàn toàn mà không để lại tổn thương vĩnh viễn, gợi ý cơ chế nền là bất thường chức năng hơn là thiếu máu cục bộ hay hoại tử cơ tim.<sup class="ref">20,21</sup> Trong viêm cơ tim, rối loạn chức năng tim liên quan đến tổn thương cơ tim cũng có thể hồi phục hoàn toàn.<sup class="ref">22</sup> Troponin tim tăng không phải lúc nào cũng phản ánh hoại tử,<sup class="ref">23–25</sup> như ở vận động viên sau gắng sức cường độ cao, khi sự phóng thích troponin nhiều khả năng phản ánh tổn thương có thể hồi phục,<sup class="ref">26</sup> dù không thể loại trừ hoàn toàn một phần tổn thương không hồi phục.<sup class="ref">27</sup> Tổn thương cơ tim cấp đòi hỏi đánh giá lâm sàng để tìm căn nguyên, đánh giá tác động chức năng và phát hiện thiếu máu cục bộ — khi đó cần chẩn đoán hình ảnh mạch vành và tim để khẳng định hoặc loại trừ nhồi máu cơ tim.</p>
+
+        <div class="table-wrap">
+          <div class="table-caption">Bảng 2: Các cơ chế gây tổn thương cơ tim cấp</div>
+          <table>
+            <thead><tr><th style="width:28%;">Cơ chế</th><th>Bệnh cảnh / Tình trạng lâm sàng</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Thiếu máu cục bộ</strong></td><td>Nhồi máu cơ tim</td></tr>
+              <tr><td><strong>Viêm</strong></td><td>Viêm cơ tim (tự miễn, nhiễm trùng, độc chất); Thải ghép tim; Qua trung gian cytokine trong nhiễm khuẩn huyết</td></tr>
+              <tr><td><strong>Stress huyết động</strong></td><td>Mất cân bằng cung – cầu oxy<sup>a</sup>; Rối loạn nhịp nhanh hoặc nhịp chậm; Suy tim cấp; Thuyên tắc phổi cấp; Tăng huyết áp ác tính</td></tr>
+              <tr><td><strong>Stress sinh lý</strong></td><td>Gắng sức thể lực cường độ cao</td></tr>
+              <tr><td><strong>Stress catecholamine</strong></td><td>Hội chứng Takotsubo; Xuất huyết dưới nhện; Đột quỵ não; Cơn động kinh; U tủy thượng thận (phaeochromocytoma)</td></tr>
+              <tr><td><strong>Độc tính tim</strong></td><td>Anthracyclines; Liệu pháp đích ErbB; Thuốc ức chế tyrosine kinase; Thuốc ức chế điểm kiểm soát miễn dịch; Do xạ trị</td></tr>
+              <tr><td><strong>Chấn thương</strong></td><td>Sốc điện chuyển nhịp; Can thiệp mạch vành hoặc tim cấu trúc qua da; Triệt đốt qua ống thông hoặc cấy ghép thiết bị tim; Phẫu thuật tim; Đụng dập tim</td></tr>
+            </tbody>
+          </table>
+          <div class="table-footnote"><sup>a</sup> Bất kỳ tình trạng cấp tính nào gây mất cân bằng oxy cơ tim do giảm cung cấp (giảm oxy máu, thiếu máu, tụt huyết áp) và/hoặc tăng nhu cầu (nhịp nhanh, tăng huyết áp). © ESC/ACC/AHA/WHF 2026.</div>
+        </div>
+
+        <h3 id="sec-6-2">6.2. Tổn thương cơ tim mạn tính</h3>
+        <p>Tổn thương cơ tim mạn tính là thuật ngữ mô tả tình trạng tăng troponin tim kéo dài do một bệnh lý tim mạch nền hoặc một bệnh lý ngoài tim có liên quan đến tái cấu trúc tim (Hộp 2). Troponin tim có thể tăng mạn tính qua ba cơ chế: tăng phóng thích từ cơ tim do bệnh lý tim; giảm thải trừ khỏi tuần hoàn; hoặc nhiễu phân tích xét nghiệm giả lập một trong hai cơ chế trên (xem Mục 14).</p>
+
+        <div class="guideline-box">
+          <div class="guideline-box-header">Hộp 2: Tiêu chuẩn tổn thương cơ tim mạn tính</div>
+          <div class="guideline-box-body">
+            <p><strong>Tổn thương cơ tim mạn tính được cân nhắc</strong> nếu có từ hai giá trị troponin tim I hoặc T trở lên cao hơn URL bách phân vị thứ 99 đặc hiệu theo giới tính khi xét nghiệm được thực hiện trong bối cảnh lâm sàng ổn định. <strong>Tổn thương cơ tim mạn tính được khẳng định</strong> khi xác định được một bệnh lý tim mạch hoặc ngoài tim có liên quan đến tái cấu trúc tim, và <strong>được loại trừ</strong> khi sự tăng troponin tim được giải thích bởi nhiễu phân tích hoặc giảm độ thanh thải.</p>
+          </div>
+        </div>
+
+        <p>Ở nồng độ trong khoảng tham chiếu bình thường, troponin tim được thải trừ qua thận, trong khi ở nồng độ cao hơn, quá trình đào thải được cho là chủ yếu qua gan.<sup class="ref">28,29</sup> Khi mức lọc cầu thận ước tính (eGFR) giảm đi một nửa, nồng độ troponin tim nền sẽ tăng gấp đôi.<sup class="ref">28</sup> Do đa số bệnh nhân tăng troponin mạn tính chỉ tăng nhẹ trên bách phân vị thứ 99, việc cân nhắc tác động của suy giảm chức năng thận là rất quan trọng khi diễn giải troponin tăng mạn tính (xem Mục 16.3).</p>
+        <p>Bệnh động mạch vành (CAD) do xơ vữa là một bệnh lý mạn tính, tiến triển suốt đời,<sup class="ref">30</sup> và tổn thương cơ tim mạn tính có thể là hệ quả của thiếu máu cục bộ cơ tim tái diễn mức độ thấp ở bệnh nhân hội chứng mạch vành mạn hoặc bệnh cơ tim thiếu máu cục bộ, hoặc phát sinh do stress huyết động trong suy tim sung huyết mạn hay tăng huyết áp nặng (Bảng 3). Tình trạng này cũng xảy ra do phì đại thất trái và trong các bệnh cơ tim khác hay bệnh tim cấu trúc như bệnh van tim và bệnh tim bẩm sinh.<sup class="ref">31–33</sup> Trong nhiều bệnh lý này, sự hiện diện của tổn thương cơ tim mạn tính là yếu tố tiên lượng xấu.<sup class="ref">34</sup> Tuy nhiên, nồng độ troponin tim tăng kéo dài cũng được quan sát thấy ở người cao tuổi không phát hiện bệnh tim rõ rệt. Hơn nữa, troponin tăng có thể hoàn toàn không phải do tổn thương cơ tim mà do nhiễu xét nghiệm qua trung gian kháng thể <em>in vivo</em> hoặc <em>ex vivo</em> (Mục 14.1.2). Phát hiện troponin tim tăng kéo dài cần được thăm dò thêm để xác định có phải tổn thương cơ tim mạn tính hay không; trong trường hợp đó, chẩn đoán hình ảnh tim giúp xác định nguyên nhân từ bệnh tim cấu trúc hay bệnh mạch vành.</p>
+        <p>Trong bối cảnh cấp cứu, rất khó phân biệt troponin tim tăng là do tổn thương cơ tim cấp hay mạn tính, đặc biệt nếu xét nghiệm lặp lại trong khoảng thời gian ngắn.<sup class="ref">35</sup> Ưu tiên hàng đầu trong bối cảnh cấp là loại trừ tổn thương cơ tim cấp hoặc nhồi máu cơ tim bằng phác đồ chẩn đoán nhanh đã được kiểm chứng (Mục 14.1.5). Ở những bệnh nhân đã loại trừ được tổn thương cấp hoặc nhồi máu cơ tim, xét nghiệm troponin có thể được lặp lại ở tuyến ngoại trú hoặc so sánh với giá trị từ lần đánh giá trước.<sup class="ref">17,36</sup> Tổn thương nhiều khả năng là mạn tính và ổn định thay vì tiến triển nếu mức thay đổi giữa các lần đo nhỏ hơn 20%, song bác sĩ cần lưu ý tiêu chuẩn này chỉ dựa trên độ không chính xác phân tích của xét nghiệm troponin tim. Nếu troponin tim vẫn tăng kéo dài, cần cân nhắc thăm dò sâu hơn để xác định tổn thương cơ tim mạn tính do bệnh tim nền.</p>
+
+        <div class="table-wrap">
+          <div class="table-caption">Bảng 3: Các cơ chế gây tổn thương cơ tim mạn tính</div>
+          <table>
+            <thead><tr><th style="width:28%;">Căn nguyên</th><th>Bệnh cảnh / Tình trạng lâm sàng</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Thiếu máu cục bộ</strong></td><td>Hội chứng mạch vành mạn; Bệnh cơ tim thiếu máu cục bộ</td></tr>
+              <tr><td><strong>Các bệnh cơ tim khác</strong></td><td>Bệnh cơ tim phì đại; Bệnh cơ tim do tăng huyết áp; Bệnh cơ tim giãn; Bệnh cơ tim viêm mạn tính; Bệnh cơ tim hạn chế; Bệnh cơ tim thâm nhiễm; Bệnh cơ tim do tăng urê máu trong bệnh thận mạn</td></tr>
+              <tr><td><strong>Stress huyết động</strong></td><td>Suy tim mạn tính; Tăng huyết áp hệ thống; Tăng áp động mạch phổi</td></tr>
+              <tr><td><strong>Cấu trúc tim</strong></td><td>Bệnh van tim; Bệnh tim bẩm sinh; U tim</td></tr>
+            </tbody>
+          </table>
+          <div class="table-footnote">© ESC/ACC/AHA/WHF 2026.</div>
+        </div>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="content-card" id="sec-7">
+        <h2><span class="sec-num">7</span> Phân loại nhồi máu cơ tim</h2>
+
+        <h3 id="sec-7-1">7.1. Các cách tiếp cận phân loại nhồi máu cơ tim</h3>
+        <p>Nhiều cơ chế sinh lý bệnh có thể dẫn đến nhồi máu cơ tim. Một hệ thống phân loại hợp lý cần phản ánh sinh lý bệnh nền, sử dụng tiêu chuẩn chẩn đoán khách quan và đủ trực quan để áp dụng nhất quán cũng như giúp cả bác sĩ lẫn người bệnh dễ hiểu.</p>
+
+        <h4>7.1.1. Phân loại dựa trên căn nguyên</h4>
+        <p>UDMI lần 3 giới thiệu phân loại dựa trên nguyên nhân nền gồm 5 phân típ nhồi máu cơ tim,<sup class="ref">7</sup> và UDMI lần 4 mở rộng thành 7 phân típ.<sup class="ref">8</sup> Đồng thời, ghi nhận troponin tim tăng trong nhiều bệnh lý tim và ngoài tim, hai nhóm chẩn đoán bổ sung đã được đưa vào: tổn thương cơ tim cấp không do thiếu máu cục bộ và tổn thương cơ tim mạn tính, phân biệt dựa trên động học tăng và/hoặc giảm troponin khi xét nghiệm nhiều lần (Mục 6).</p>
+        <p>Việc phân chia các típ nhồi máu cơ tim là một bước tiến khái niệm quan trọng,<sup class="ref">37</sup> nhưng gặp nhiều trở ngại khi áp dụng nhất quán trong thực hành.<sup class="ref">38,39</sup> Điều này đặc biệt rõ khi nhồi máu cơ tim bắt nguồn từ một bệnh cấp tính khác hoặc một bệnh lý mạch vành cấp không phải xơ vữa huyết khối (trước đây là típ 2), hoặc xảy ra sau can thiệp mạch vành (típ 4a–c) hay phẫu thuật tim (típ 5).</p>
+        <p>Gộp chung các nguyên nhân mạch vành không do xơ vữa (như bóc tách, thuyên tắc hay co thắt mạch vành) với mất cân bằng cung – cầu oxy cơ tim vào cùng nhóm nhồi máu cơ tim típ 2 đã hạn chế việc áp dụng trong thực tế.<sup class="ref">40</sup> Những nhóm người bệnh này có lộ trình chẩn đoán và điều trị hoàn toàn khác nhau. Theo UDMI lần 4, nhồi máu cơ tim típ 2 được chẩn đoán theo hai cách: hồi cứu và tiến cứu. Vì nhiều bệnh nhân không do bác sĩ tim mạch điều trị, chẩn đoán thường chỉ dựa vào triệu chứng hoặc dấu hiệu thiếu máu cục bộ.<sup class="ref">41</sup> Khi không có chẩn đoán hình ảnh mạch vành hoặc tim, chẩn đoán típ 2 không mang lại định hướng điều trị trực tiếp cho nhiều người bệnh.</p>
+        <p>Phân loại cũ về nhồi máu cơ tim típ 4a và típ 5 sau can thiệp mạch vành và phẫu thuật tim cũng khó áp dụng tương tự vì tổn thương cơ tim xuất hiện gần như phổ biến trong các bối cảnh này, đồng thời phân loại cũ không bao phủ biến chứng của các thủ thuật ngoài tái tưới máu. Các ngưỡng 5 lần và 10 lần URL bách phân vị thứ 99 mang tính tùy ý:<sup class="ref">8</sup> nghiên cứu quốc tế lớn cho thấy 97,5% bệnh nhân phẫu thuật tim có troponin &gt;10 lần URL, và phải tới ngưỡng &gt;218 lần URL mới nhận diện được nhóm tăng nguy cơ tử vong chu phẫu.<sup class="ref">42</sup> Sự thiếu đồng nhất giữa các tiêu chuẩn và các bộ xét nghiệm khiến việc diễn giải tiêu chí nhồi máu cơ tim trong thử nghiệm lâm sàng trở nên khó khăn.<sup class="ref">43–48</sup> Cuối cùng, ký hiệu chữ – số không truyền tải trực tiếp thông tin về cơ chế nền cho người bệnh và bác sĩ.</p>
+
+        <h4>7.1.2. Phân loại dựa trên điện tâm đồ</h4>
+        <p>Cách phân loại phổ biến nhất phân tầng nhồi máu cơ tim thành STEMI (BA41.0) và NSTEMI (BA41.1) dựa trên ECG lúc nhập viện (Mục 13).<sup class="ref">1,2</sup> ST chênh lên theo vùng thường phản ánh tắc nghẽn động mạch vành cấp cần tái thông tức thì,<sup class="ref">49</sup> song không phải mọi ca tắc mạch vành cấp đều có ST chênh lên trên ECG 12 chuyển đạo và các yếu tố nhiễu như block nhánh có thể che lấp đoạn ST.<sup class="ref">50–53</sup> Phân loại này hữu ích cho quyết định tái tưới máu cấp<sup class="ref">49,54</sup> nhưng ít cho biết cơ chế sinh lý bệnh nền sau giai đoạn cấp.</p>
+
+        <h3 id="sec-7-2">7.2. Phân loại lâm sàng nhồi máu cơ tim</h3>
+        <p>Kế thừa định nghĩa hiện có đồng thời khắc phục các hạn chế trước đây, một <strong>phân loại lâm sàng mới tinh gọn</strong> được đề xuất, ghi nhận nhồi máu cơ tim phát sinh trong ba bối cảnh: (i) <strong>nhồi máu cơ tim nguyên phát</strong>; (ii) <strong>nhồi máu cơ tim thứ phát</strong>; và (iii) <strong>nhồi máu cơ tim liên quan đến thủ thuật</strong> (Hình 1).</p>
+
+        <h4 id="sec-7-2-1">7.2.1. Nhồi máu cơ tim nguyên phát (Primary myocardial infarction)</h4>
+        <p>Nhồi máu cơ tim nguyên phát được cân nhắc ở người bệnh khởi phát tự phát triệu chứng hoặc dấu hiệu thiếu máu cục bộ cơ tim cấp và tổn thương cơ tim cấp mà không có bệnh lý cấp tính khác hay thủ thuật tim mạch nào khởi phát. Dù đa số là do xơ vữa huyết khối, nhóm này bao gồm toàn bộ các bệnh lý động mạch vành cấp nguyên phát. Tiêu chuẩn chẩn đoán ưu tiên độ nhạy để hạn chế bỏ sót bệnh lý mạch vành cấp và khuyến khích chụp mạch vành nhằm khẳng định chẩn đoán cũng như xác định cơ chế nền (Hộp 3).</p>
+
+        <div class="guideline-box">
+          <div class="guideline-box-header">Hộp 3: Tiêu chuẩn chẩn đoán nhồi máu cơ tim nguyên phát</div>
+          <div class="guideline-box-body">
+            <p><strong>Chẩn đoán có khả năng cao (likely)</strong> ở người bệnh có <em>tổn thương cơ tim cấp</em> xác định qua đo troponin tim khi có một hoặc nhiều đặc điểm lâm sàng hoặc điện tâm đồ sau:</p>
+            <ul>
+              <li>Triệu chứng phù hợp với thiếu máu cục bộ cơ tim cấp.</li>
+              <li>Biến đổi thiếu máu cục bộ mới hoặc giả định mới trên điện tâm đồ.</li>
+              <li>Xuất hiện sóng Q bệnh lý.</li>
+            </ul>
+            <p><strong>Chẩn đoán được khẳng định (confirmed)</strong> khi có thêm một hoặc nhiều đặc điểm trên chẩn đoán hình ảnh:</p>
+            <ul>
+              <li>Xác định được một bệnh lý động mạch vành cấp bao gồm xơ vữa huyết khối, bóc tách động mạch vành tự phát (SCAD), co thắt mạch vành hoặc thuyên tắc mạch vành; hoặc tái hẹp, huyết khối stent hay suy hỏng cầu nối sau tái tưới máu &gt;30 ngày.</li>
+              <li>Xuất hiện rối loạn vận động vùng mới hoặc giả định mới và/hoặc mất cơ tim còn sống theo kiểu phù hợp với căn nguyên thiếu máu cục bộ.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p>Lộ trình chẩn đoán cho người bệnh nghi ngờ nhồi máu cơ tim nguyên phát được minh họa ở Hình 2. Chụp mạch vành và/hoặc chẩn đoán hình ảnh tim là cần thiết để khẳng định chẩn đoán và phân loại theo bệnh lý mạch vành cấp nền (Hình 3). Khi không có sẵn hoặc không phù hợp để chụp mạch vành và chẩn đoán hình ảnh tim, chẩn đoán cuối cùng là nhồi máu cơ tim nguyên phát vẫn có thể được thiết lập dựa trên dấu ấn sinh học, ECG và tiêu chuẩn lâm sàng. Trong thực hành, bác sĩ có thể gọi ngắn gọn chẩn đoán này là nhồi máu cơ tim.</p>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 2: Lưu đồ chẩn đoán nhồi máu cơ tim nguyên phát nghi ngờ</div>
+          <div class="flow-diagram">
+            <div class="flow-step">
+              <div class="flow-step-label">Bối cảnh (Setting)</div>
+              <strong>Khởi phát tự phát với triệu chứng thiếu máu cục bộ cơ tim cấp</strong>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-row">
+              <div class="flow-node red">
+                <strong>ST chênh lên<sup>a</sup></strong><br />
+                Không cần chờ kết quả dấu ấn sinh học cho chẩn đoán làm việc<sup>b</sup><br />
+                → <em>Chẩn đoán làm việc<sup>d</sup>:</em> <strong>STEMI [BA41.09]</strong>
+              </div>
+              <div class="flow-node red">
+                <strong>Không ST chênh lên</strong><br />
+                Tổn thương cơ tim cấp trên xét nghiệm dấu ấn sinh học lặp lại<sup>c</sup><br />
+                → <em>Chẩn đoán làm việc<sup>d</sup>:</em> <strong>NSTEMI [BA41.19]</strong>
+              </div>
+            </div>
+            <div class="flow-arrow">↓ Chụp mạch vành (± hình ảnh nội mạch hoặc thăm dò chức năng)</div>
+            <div class="flow-row">
+              <div class="flow-node">
+                <strong>Phát hiện xơ vữa huyết khối hoặc bệnh lý ĐMV cấp khác</strong> (SCAD, thuyên tắc, co thắt; tái hẹp, huyết khối stent hoặc suy cầu nối &gt;30 ngày sau thủ thuật)<br />
+                → <strong>CHẨN ĐOÁN CUỐI:</strong> STEMI hoặc NSTEMI do bệnh lý ĐMV cấp đã xác định <strong>(BA41.01–07 hoặc BA41.11–17)</strong>
+              </div>
+              <div class="flow-node">
+                <strong>Không phát hiện bệnh lý ĐMV cấp<sup>e</sup></strong> → <em>Chẩn đoán hình ảnh tim:</em> Có rối loạn vận động vùng mới / giả định mới hoặc mất cơ tim sống kiểu thiếu máu cục bộ?<br />
+                • <strong>Có:</strong> STEMI/NSTEMI chưa xác định căn nguyên <strong>(BA41.08 hoặc BA41.18)</strong><br />
+                • <strong>Không:</strong> <strong>Loại trừ nhồi máu cơ tim</strong>
+              </div>
+            </div>
+          </div>
+          <p class="figure-caption"><strong>Chú thích Hình 2:</strong> <sup>a</sup> Hoặc các biến đổi ECG khác gợi ý tắc nghẽn ĐMV cấp (Hình 9). <sup>b</sup> Với chẩn đoán làm việc STEMI, tổn thương cơ tim cấp vẫn cần thiết để khẳng định chẩn đoán cuối cùng. <sup>c</sup> Tăng và/hoặc giảm troponin tim I hoặc T với ≥1 giá trị &gt;URL bách phân vị thứ 99 đặc hiệu giới trên xét nghiệm lặp lại. <sup>d</sup> Khi không có sẵn hoặc không phù hợp để chụp mạch vành và chẩn đoán hình ảnh tim, gán mã BA41.09 hoặc BA41.19 (không rõ căn nguyên). <sup>e</sup> Bao gồm bệnh nhân có chẩn đoán làm việc MINOCA.</p>
+        </div>
+
+        <p>Xơ vữa huyết khối là bệnh lý mạch vành cấp phổ biến nhất, có thể gây tắc hoàn toàn, bán phần hoặc thuyên tắc đoạn xa ngay cả trên các chỗ hẹp không giới hạn dòng chảy.<sup class="ref">55–59</sup> Các bệnh lý cấp ít gặp hơn gồm SCAD (đặc biệt cần lưu ý ở nữ &lt;50 tuổi, thai kỳ hoặc hậu sản),<sup class="ref">60,61</sup> co thắt mạch vành thượng tâm mạc hoặc vi tuần hoàn, thuyên tắc từ nguồn ngoài mạch vành, cũng như tái hẹp, huyết khối stent hoặc suy hỏng cầu nối sau thủ thuật &gt;30 ngày. Khi chụp mạch thường quy chưa xác định được cơ chế nền, hình ảnh nội mạch (OCT, IVUS) và CMR (đặc biệt ở nhóm động mạch vành không tắc nghẽn) giúp khẳng định chẩn đoán hoặc phát hiện viêm cơ tim / Takotsubo.<sup class="ref">1,62,63</sup></p>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 3: Nhồi máu cơ tim nguyên phát do bệnh lý động mạch vành cấp (mã hóa ICD-11)</div>
+          <p class="no-indent" style="font-size:13.5px;margin-bottom:10px;"><strong>Phân nhóm ECG:</strong> <span class="code-tag">BA41.0</span> Có ST chênh lên (STEMI) &nbsp;|&nbsp; <span class="code-tag">BA41.1</span> Không ST chênh lên (NSTEMI)</p>
+          <div class="mini-grid">
+            <div class="mini-card"><span class="code-tag">BA41._1</span><br /><strong>Nứt vỡ mảng xơ vữa &amp; huyết khối</strong> (Atherothrombosis)</div>
+            <div class="mini-card"><span class="code-tag">BA41._2</span><br /><strong>Bóc tách ĐMV tự phát</strong> (SCAD)</div>
+            <div class="mini-card"><span class="code-tag">BA41._3</span><br /><strong>Thuyên tắc động mạch vành</strong> (Coronary embolism)</div>
+            <div class="mini-card"><span class="code-tag">BA41._4</span><br /><strong>Co thắt động mạch vành</strong> (Coronary vasospasm)</div>
+            <div class="mini-card"><span class="code-tag">BA41._5</span><br /><strong>Tái hẹp hoặc co hồi &gt;30 ngày</strong> sau thủ thuật</div>
+            <div class="mini-card"><span class="code-tag">BA41._6</span><br /><strong>Huyết khối stent &gt;30 ngày</strong> sau thủ thuật</div>
+            <div class="mini-card"><span class="code-tag">BA41._7</span><br /><strong>Suy hỏng cầu nối &gt;30 ngày</strong> sau thủ thuật</div>
+            <div class="mini-card"><span class="code-tag">BA41._8</span><br /><strong>Chưa xác định căn nguyên</strong> sau chụp mạch vành</div>
+            <div class="mini-card"><span class="code-tag">BA41._9</span><br /><strong>Không rõ căn nguyên</strong> (không chụp mạch vành)</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption">Bảng 4: Hệ thống mã ICD-11 cho phân loại nhồi máu cơ tim</div>
+          <table>
+            <thead>
+              <tr><th style="width:28%;">Chẩn đoán cuối cùng</th><th style="width:14%;">Mã ICD-11</th><th>Mã gốc ký tự thứ 6 / Mã mở rộng</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NMCT cấp có ST chênh lên (STEMI)<sup>a</sup></strong></td>
+                <td><strong>BA41.0</strong></td>
+                <td rowspan="2">
+                  <strong>Nhồi máu cơ tim nguyên phát:</strong><br />
+                  • <code>BA41._1</code> Xơ vữa huyết khối &nbsp;• <code>BA41._2</code> SCAD &nbsp;• <code>BA41._3</code> Thuyên tắc ĐMV<br />
+                  • <code>BA41._4</code> Co thắt ĐMV &nbsp;• <code>BA41._5</code> Tái hẹp &gt;30 ngày &nbsp;• <code>BA41._6</code> Huyết khối stent &gt;30 ngày<br />
+                  • <code>BA41._7</code> Suy hỏng cầu nối &gt;30 ngày &nbsp;• <code>BA41._8</code> Chưa xác định căn nguyên &nbsp;• <code>BA41._9</code> Không rõ căn nguyên (không chụp mạch)<br />
+                  <strong>Nhồi máu cơ tim thứ phát:</strong><br />
+                  • <code>BA41._A</code> / Mã ICD-11 của bệnh lý cấp tính thay thế<br />
+                  <strong>Nhồi máu cơ tim liên quan đến thủ thuật:</strong><br />
+                  • <code>BA41._B</code> Do biến chứng của bất kỳ thủ thuật tim mạch qua da nào trong vòng 30 ngày<br />
+                  • <code>BA41._C</code> Do biến chứng của bất kỳ phẫu thuật tim hở nào trong vòng 30 ngày
+                </td>
+              </tr>
+              <tr><td><strong>NMCT cấp không ST chênh lên (NSTEMI)</strong></td><td><strong>BA41.1</strong></td></tr>
+              <tr><td colspan="3" style="background:#f1f5f9;font-weight:700;">Các chẩn đoán khác</td></tr>
+              <tr><td>Đau thắt ngực không ổn định</td><td><strong>BA40.0</strong></td><td>—</td></tr>
+              <tr><td>Nhồi máu cơ tim không đặc hiệu</td><td><strong>BA41.Z</strong></td><td>Đột tử không có đánh giá lâm sàng<sup>b</sup></td></tr>
+              <tr><td>Nhồi máu cơ tim chưa được nhận diện</td><td><strong>BA50</strong></td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div class="table-footnote">ICD-11: Phân loại Bệnh tật Quốc tế lần thứ 11. <sup>a</sup> Bao gồm các dấu hiệu ECG của tắc nghẽn mạch vành cấp (Hình 9). <sup>b</sup> Xem Hình 8. © ESC/ACC/AHA/WHF 2026.</div>
+        </div>
+
+        <h4 id="sec-7-2-2">7.2.2. Nhồi máu cơ tim thứ phát (Secondary myocardial infarction)</h4>
+        <p>Chẩn đoán nhồi máu cơ tim thứ phát được cân nhắc ở người bệnh có tổn thương cơ tim cấp thứ phát sau một bệnh lý cấp tính khác gây mất cân bằng giữa cung và cầu oxy cơ tim khi tình trạng này gây ra triệu chứng hoặc dấu hiệu thiếu máu cục bộ cơ tim.<sup class="ref">64–66</sup> Chẩn đoán được khẳng định nếu thiếu máu cục bộ là hệ quả của bệnh động mạch vành tắc nghẽn mà không có bệnh lý động mạch vành cấp, hoặc tổn thương cơ tim đủ nặng gây rối loạn vận động vùng mới hay mất cơ tim còn sống (Hộp 4). Nếu hình ảnh học phát hiện bệnh lý mạch vành cấp (Hình 3) thì chẩn đoán khẳng định phải là nhồi máu cơ tim nguyên phát.</p>
+
+        <div class="guideline-box">
+          <div class="guideline-box-header">Hộp 4: Tiêu chuẩn chẩn đoán nhồi máu cơ tim thứ phát</div>
+          <div class="guideline-box-body">
+            <p><strong>Chẩn đoán được cân nhắc (considered)</strong> ở người bệnh có <em>tổn thương cơ tim cấp</em> xác định qua troponin tim biểu hiện kèm một bệnh lý cấp tính khác gây mất cân bằng cung – cầu oxy cơ tim, khi có ≥1 đặc điểm lâm sàng hoặc ECG sau:</p>
+            <ul>
+              <li>Triệu chứng phù hợp với thiếu máu cục bộ cơ tim cấp.</li>
+              <li>Biến đổi thiếu máu cục bộ mới hoặc giả định mới trên ECG.</li>
+              <li>Xuất hiện sóng Q bệnh lý.</li>
+            </ul>
+            <p><strong>Chẩn đoán có khả năng cao (likely)</strong> khi có thêm ≥1 đặc điểm sau:</p>
+            <ul>
+              <li>Đã biết có bệnh động mạch vành.</li>
+              <li>Nghi ngờ lâm sàng mạnh mẽ dựa trên mức độ thiếu máu cục bộ cơ tim trên ECG hoặc mức tăng troponin tim.</li>
+            </ul>
+            <p><strong>Ở bệnh nhân khả thi và phù hợp để chẩn đoán hình ảnh mạch vành và/hoặc tim, chẩn đoán được khẳng định (confirmed)</strong> nếu có ≥1 đặc điểm sau:</p>
+            <ul>
+              <li>Bệnh động mạch vành tắc nghẽn (hẹp ≥70% nhánh thượng tâm mạc trên chụp mạch, hoặc ≥50% gây giới hạn dòng chảy trên đánh giá sinh lý) <strong>mà không có bệnh lý động mạch vành cấp</strong>.</li>
+              <li>Xuất hiện rối loạn vận động vùng mới hoặc giả định mới hay mất cơ tim còn sống theo kiểu thiếu máu cục bộ.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 4 &amp; Hình 5: Lưu đồ chẩn đoán và cơ chế nhồi máu cơ tim thứ phát do mất cân bằng cung – cầu oxy</div>
+          <div class="flow-diagram">
+            <div class="flow-step">
+              <div class="flow-step-label">Bối cảnh &amp; Đánh giá lâm sàng</div>
+              <strong>Triệu chứng/dấu hiệu thiếu máu cục bộ thứ phát sau một bệnh lý cấp tính khác</strong> → Mất cân bằng cung – cầu oxy (<strong>Giảm cung:</strong> thiếu máu, giảm oxy máu, tụt huyết áp; <strong>Tăng cầu:</strong> nhịp nhanh, tăng huyết áp nặng) <strong>VÀ</strong> Tổn thương cơ tim cấp trên xét nghiệm troponin lặp lại.
+            </div>
+            <div class="flow-arrow">↓ Chẩn đoán làm việc: Nghi ngờ NMCT thứ phát VÀ Chẩn đoán bệnh lý cấp tính thay thế</div>
+            <div class="flow-row">
+              <div class="flow-node gray">
+                <strong>Không có hoặc ĐMV không tắc nghẽn</strong> + Không có rối loạn vận động vùng mới / mất cơ tim sống<br />
+                → <strong>Loại trừ nhồi máu cơ tim</strong>
+              </div>
+              <div class="flow-node teal">
+                <strong>Bệnh ĐMV tắc nghẽn</strong> (≥70%, hoặc ≥50% có giới hạn dòng chảy) <strong>HOẶC</strong> Rối loạn vận động vùng mới / mất cơ tim sống kiểu thiếu máu cục bộ<br />
+                → <strong>NMCT thứ phát (BA41.0A hoặc BA41.1A + mã bệnh cấp nền)</strong>
+              </div>
+              <div class="flow-node red">
+                <strong>Phát hiện bệnh lý ĐMV cấp</strong> (xơ vữa huyết khối, SCAD, thuyên tắc, co thắt...)<br />
+                → <strong>NMCT nguyên phát</strong>
+              </div>
+            </div>
+          </div>
+          <p class="figure-caption"><strong>Chú thích Hình 4 &amp; Hình 5:</strong> Chỉ định hình ảnh học (chụp mạch vành xâm lấn, hoặc CCTA sau khi ổn định bệnh cấp tính nếu ít nghi ngờ NMCT nguyên phát) phụ thuộc tình trạng lâm sàng, bệnh đồng mắc và mức độ chắc chắn chẩn đoán.</p>
+        </div>
+
+        <p>Mất cân bằng cung – cầu oxy thường gặp nhất do rối loạn nhịp nhanh, và nhiều yếu tố khởi phát thường cùng tồn tại nên không thể đặt ngưỡng cố định.<sup class="ref">41,64,67,68</sup> Triệu chứng ngực ít gặp hơn, thay đổi ECG thường lan tỏa toàn bộ và xét nghiệm troponin không tự phân biệt được nguyên nhân thiếu máu cục bộ với không do thiếu máu cục bộ.<sup class="ref">69–73</sup> Do vậy cần hình ảnh học tim/mạch vành khi khả thi để khẳng định hoặc loại trừ; phần lớn bệnh nhân sẽ không có CAD tắc nghẽn hay mất cơ tim sống mới và được loại trừ nhồi máu cơ tim thứ phát.<sup class="ref">74,75</sup> Nếu thiếu máu dai dẳng/tái phát và nghi nhồi máu nguyên phát (ví dụ nhiễm khuẩn huyết hoặc xuất huyết kích hoạt xơ vữa huyết khối), cần chụp mạch vành xâm lấn.<sup class="ref">1,2</sup> Ở bệnh nhân suy yếu nặng hoặc kỳ vọng sống hạn chế không phù hợp làm hình ảnh học, cần dựa vào phán đoán lâm sàng.<sup class="ref">72,74</sup></p>
+
+        <h4 id="sec-7-2-3">7.2.3. Nhồi máu cơ tim liên quan đến thủ thuật (Procedure-related myocardial infarction)</h4>
+        <p>Chẩn đoán nhồi máu cơ tim liên quan đến thủ thuật được đặt ra khi nhồi máu cơ tim xuất hiện như một biến chứng của thủ thuật tim mạch (qua da hoặc phẫu thuật tim hở/ít xâm lấn) trong vòng <strong>30 ngày</strong> kể từ thủ thuật (Hộp 5).<sup class="ref">76</sup> Tiêu chuẩn chẩn đoán mới thống nhất hoàn toàn cho cả can thiệp qua da lẫn phẫu thuật tim.</p>
+
+        <div class="guideline-box">
+          <div class="guideline-box-header">Hộp 5: Tiêu chuẩn chẩn đoán nhồi máu cơ tim liên quan đến thủ thuật</div>
+          <div class="guideline-box-body">
+            <p><strong>Chẩn đoán được cân nhắc (considered)</strong> ở người bệnh nghi ngờ biến chứng mạch vành phát sinh trong vòng 30 ngày sau thủ thuật tim mạch kèm <em>tổn thương cơ tim cấp</em> xác định qua troponin tim khi có ≥1 đặc điểm lâm sàng hoặc ECG sau:</p>
+            <ul>
+              <li>Triệu chứng phù hợp với thiếu máu cục bộ cơ tim cấp.</li>
+              <li>Biến đổi thiếu máu cục bộ mới hoặc giả định mới trên ECG.</li>
+              <li>Xuất hiện sóng Q bệnh lý.</li>
+              <li>Diễn biến lâm sàng xấu đi đột ngột không rõ nguyên nhân khi đang an thần / gây mê.</li>
+            </ul>
+            <p><strong>Ngay sau thủ thuật, chẩn đoán có khả năng cao (likely)</strong> khi nồng độ dấu ấn sinh học tim tăng cao hơn mức trước thủ thuật và tiếp tục tăng ở thời điểm 6 giờ (ví dụ &gt;5 lần URL đối với can thiệp) và 24 giờ (ví dụ &gt;35 lần URL đối với phẫu thuật).</p>
+            <p><strong>Chẩn đoán được khẳng định (confirmed)</strong> khi có ≥1 đặc điểm bổ sung sau — <strong>ngoại trừ khi biến chứng xảy ra ngay trong thủ thuật hoặc thủ thuật thực hiện trong bối cảnh NMCT cấp, lúc đó bắt buộc phải có CẢ HAI đặc điểm:</strong></p>
+            <ul>
+              <li>Bằng chứng chụp mạch về biến chứng mạch vành của can thiệp qua da (tắc nhánh bên, bóc tách do thủ thuật, dòng chảy chậm/không dòng chảy, co hồi hoặc tái hẹp sớm, huyết khối stent), hoặc phẫu thuật (suy hỏng cầu nối, chèn ép động mạch vành), hoặc cả hai (thuyên tắc, tắc lỗ động mạch vành trong can thiệp van tim).</li>
+              <li>Chẩn đoán hình ảnh tim cho thấy rối loạn vận động vùng mới hoặc giả định mới hay mất cơ tim còn sống theo kiểu thiếu máu cục bộ trong vùng tưới máu của động mạch vành xảy ra biến chứng.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 6 &amp; Hình 7: Lưu đồ chẩn đoán và các biến chứng gây nhồi máu cơ tim liên quan đến thủ thuật</div>
+          <div class="flow-diagram">
+            <div class="flow-step">
+              <div class="flow-step-label">Bối cảnh</div>
+              <strong>Triệu chứng/dấu hiệu thiếu máu cục bộ cơ tim hoặc diễn biến xấu đột ngột sau thủ thuật tim mạch</strong> → Tổn thương cơ tim cấp trên xét nghiệm troponin lặp lại (tăng cao hơn bách phân vị 99 đặc hiệu giới VÀ cao hơn mức trước thủ thuật nếu biết).
+            </div>
+            <div class="flow-arrow">↓ Chẩn đoán làm việc: Nghi ngờ nhồi máu cơ tim liên quan đến thủ thuật</div>
+            <div class="flow-row">
+              <div class="flow-node navy">
+                <strong>Biến chứng xảy ra ngay trong thủ thuật (hoặc thủ thuật làm trong bối cảnh NMCT cấp)</strong><br />
+                Bắt buộc có <strong>CẢ HAI</strong>: Bằng chứng chụp mạch biến chứng (tắc nhánh bên, bóc tách, huyết khối stent, dòng chậm/no-reflow, thuyên tắc, tắc cầu nối, chèn ép ĐMV, tắc lỗ ĐMV) <strong>VÀ</strong> Hình ảnh học tim có rối loạn vận động vùng mới / mất cơ tim sống.<br />
+                • Nếu không có mất cơ tim sống mới → <em>Biến chứng không có NMCT</em>.
+              </div>
+              <div class="flow-node navy">
+                <strong>Biến chứng nghi ngờ xuất hiện sau thủ thuật ban đầu thuận lợi (trong vòng 30 ngày)</strong><br />
+                Cần <strong>MỘT TRONG HAI</strong>: Tái hẹp sớm/co hồi, huyết khối stent hoặc suy hỏng cầu nối (tại đúng nhánh/vùng can thiệp) <strong>HOẶC</strong> Rối loạn vận động vùng mới / mất cơ tim sống.<br />
+                → <strong>NMCT liên quan thủ thuật:</strong> Qua da (<strong>BA41.0B / BA41.1B</strong>) hoặc Phẫu thuật (<strong>BA41.0C / BA41.1C</strong>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p>Triệu chứng và ECG ngay sau thủ thuật (nhất là sau phẫu thuật tim) khó diễn giải do đau vết mổ, an thần, viêm màng ngoài tim, tràn khí màng ngoài tim hoặc sóng Q thoáng qua.<sup class="ref">77–80</sup> Tổn thương cơ tim sau can thiệp và phẫu thuật tim rất phổ biến tùy độ phức tạp thủ thuật nên không thể dùng một ngưỡng troponin đơn độc mà cần hình ảnh học tim để khẳng định.<sup class="ref">42,46,47,81–85</sup> Các ngưỡng gợi ý (&gt;5 lần URL sau can thiệp, &gt;35 lần URL sau phẫu thuật) và động học tăng giữa 6–24 giờ hỗ trợ chỉ định hình ảnh học.<sup class="ref">8,86–90</sup> Biến cố mạch vành cấp liên quan thủ thuật xảy ra sau 30 ngày được phân loại là nhồi máu cơ tim nguyên phát.</p>
+      </section>
+
+      <!-- Section 8 -->
+      <section class="content-card" id="sec-8">
+        <h2><span class="sec-num">8</span> Chẩn đoán nhồi máu cơ tim sau đột tử</h2>
+        <p>Người bệnh có triệu chứng hoặc dấu hiệu thiếu máu cục bộ cơ tim có thể tử vong đột ngột trước khi kịp đánh giá lâm sàng hoặc làm xét nghiệm để khẳng định chẩn đoán nhồi máu cơ tim. Chẩn đoán chính xác trong bối cảnh này rất quan trọng vì ảnh hưởng đến thân nhân, bảo hiểm, giấy chứng tử và làm tiêu chí kết cục trong thử nghiệm lâm sàng.</p>
+        <p>Trong các trường hợp đột tử, tiền sử lâm sàng và bằng chứng hỗ trợ rất hữu ích, đồng thời khuyến khích thực hiện giải phẫu tử thi (Hình 8). Sau một trường hợp đột tử không được đánh giá lâm sàng, chẩn đoán nhồi máu cơ tim nguyên phát thường được cân nhắc là nguyên nhân có thể xảy ra. Các đặc điểm như tiền sử CAD, đau ngực trước khi tử vong hoặc ghi nhận rung thất ở người không có bệnh cơ tim hay bệnh kênh ion đã biết làm tăng khả năng chẩn đoán; tuy nhiên, nếu không có ECG hoặc thăm dò sau tử vong thì chẩn đoán vẫn chưa chắc chắn.</p>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 8: Lưu đồ chẩn đoán nhồi máu cơ tim nguyên phát nghi ngờ sau đột tử</div>
+          <div class="flow-diagram">
+            <div class="flow-row">
+              <div class="flow-node red">
+                <strong>Đột tử không có đánh giá lâm sàng</strong><br />
+                • Tuổi &gt;40 • Đau ngực/tương đương trước đó • Tiền sử CAD • Rung thất (VF) không do bệnh cơ tim/kênh ion đã biết<br />
+                → Nếu <strong>Có</strong>: <strong>NMCT không đặc hiệu (BA41.Z)</strong><br />
+                → Nếu <strong>Không</strong>: Cân nhắc nguyên nhân tử vong khác
+              </div>
+              <div class="flow-node red">
+                <strong>Đột tử có đánh giá nhưng chưa đầy đủ</strong><br />
+                • Triệu chứng thiếu máu cục bộ cấp • Biến đổi đoạn ST • Rối loạn vận động vùng<br />
+                → Nếu <strong>Có</strong>: <strong>NMCT không rõ căn nguyên (BA41.09 hoặc BA41.19)</strong><br />
+                → Nếu <strong>Không</strong>: Cân nhắc nguyên nhân tử vong khác
+              </div>
+            </div>
+            <div class="flow-arrow">↓ Khi còn nghi ngờ: Cân nhắc giải phẫu tử thi hoặc chẩn đoán hình ảnh sau tử vong</div>
+            <div class="flow-step" style="text-align:center;">
+              Phát hiện bệnh lý động mạch vành cấp (± hoại tử cơ tim)? → <strong>Có:</strong> <strong>Khẳng định NMCT có tắc mạch vành (BA41.01–08) hoặc không tắc mạch vành (BA41.11–18)</strong>
+            </div>
+          </div>
+          <p class="figure-caption"><strong>Chú thích Hình 8:</strong> Khi đột tử ngoài cộng đồng không có ECG hay thăm dò sau tử vong, sử dụng mã ICD-11 <code>BA41.Z</code> (NMCT không đặc hiệu). Khi thăm dò không đầy đủ (không có dấu ấn sinh học hay chụp mạch), áp dụng chẩn đoán NMCT không rõ căn nguyên; giải phẫu tử thi hoặc hình ảnh học sau tử vong cần thiết để khẳng định và phân loại chính xác.</p>
+        </div>
+
+        <p>Khi còn nghi ngờ, chẩn đoán hình ảnh sau tử vong hoặc giải phẫu tử thi có thể khẳng định chẩn đoán và xác định căn nguyên nền để phân loại chính xác thành nhồi máu cơ tim nguyên phát, thứ phát hoặc liên quan đến thủ thuật.<sup class="ref">91,92</sup> Các phương pháp hiện đại thay thế tử thiết gồm chụp CT sau tử vong (có hoặc không chụp mạch vành, đặc biệt CT đếm photon) hoặc chụp CMR kèm sinh thiết — phối hợp sinh thiết dưới hướng dẫn CT và CMR đạt độ nhạy và độ đặc hiệu &gt;95% trong chẩn đoán nhồi máu cơ tim cấp sau tử vong.<sup class="ref">92–97</sup></p>
+      </section>
+
+      <!-- Section 9 -->
+      <section class="content-card" id="sec-9">
+        <h2><span class="sec-num">9</span> Nhồi máu cơ tim thầm lặng hoặc chưa được nhận diện</h2>
+        <p>Những cá nhân không có tiền sử nhồi máu cơ tim có thể được phát hiện sóng Q bệnh lý trên ECG thường quy. Độ đặc hiệu của sóng Q bệnh lý còn hạn chế;<sup class="ref">98</sup> do đó, khi có điều kiện, chẩn đoán nhồi máu cơ tim chưa được nhận diện (còn gọi là nhồi máu cơ tim “thầm lặng” hoặc “cũ”) nên được khẳng định bằng chẩn đoán hình ảnh, ưu tiên CMR có ngấm thuốc gadolinium muộn (LGE) (Mục 15).<sup class="ref">99,100</sup> Trong một số trường hợp, rối loạn vận động vùng phát hiện trên siêu âm tim hoặc vùng nhồi máu thấy trên CMR khi làm vì chỉ định khác cũng biểu hiện nhồi máu cơ tim thầm lặng hoặc chưa được nhận diện.<sup class="ref">101,102</sup></p>
+        <p>Nhồi máu cơ tim chưa được nhận diện hiện diện ở khoảng 1 trong 5 người trên 70 tuổi trong cộng đồng chung nếu chụp CMR hệ thống (đa số là ổ nhồi máu nhỏ),<sup class="ref">103</sup> và ở 3% người trung niên không triệu chứng (tuổi trung bình 50).<sup class="ref">104</sup> Ở bệnh nhân hội chứng mạch vành mạn, tỷ lệ này còn cao hơn và liên quan đến CAD tại vùng nhồi máu.<sup class="ref">105</sup> Nhồi máu cơ tim chưa được nhận diện gắn liền với tiên lượng xấu<sup class="ref">102,103,106</sup> và có ý nghĩa quan trọng trong điều trị nội khoa, đặc biệt ở người chưa biết có CAD trước đó.</p>
+      </section>
+
+      <!-- Section 10 -->
+      <section class="content-card" id="sec-10">
+        <h2><span class="sec-num">10</span> Đau thắt ngực không ổn định</h2>
+        <p>Ở người bệnh xuất hiện mới triệu chứng thiếu máu cục bộ cơ tim lúc nghỉ hoặc khi gắng sức tối thiểu (đau thắt ngực độ 3 hoặc 4), hoặc đột ngột nặng lên ở người có hội chứng mạch vành mạn, cần cân nhắc chẩn đoán <strong>đau thắt ngực không ổn định</strong> nếu đã loại trừ nhồi máu cơ tim qua xét nghiệm troponin tim lặp lại. Chẩn đoán có khả năng cao hơn khi đi kèm dấu hiệu thiếu máu cục bộ trên ECG và được khẳng định nếu phát hiện xơ vữa huyết khối hoặc bệnh lý mạch vành cấp khác trên chụp mạch vành.<sup class="ref">1</sup></p>
+        <p>Đau thắt ngực không ổn định và nhồi máu cơ tim nguyên phát có chung cơ chế sinh lý bệnh nền và cùng thuộc phổ <em>hội chứng mạch vành cấp (ACS)</em>.<sup class="ref">1,2</sup> Chẩn đoán này ngày càng ít gặp hơn kể từ khi có xét nghiệm troponin tim siêu nhạy.<sup class="ref">107–112</sup> Dù theo định nghĩa không có tổn thương cơ tim cấp, bệnh nhân vẫn có thể có troponin tăng mạn tính — yếu tố gắn với tiên lượng xấu;<sup class="ref">113</sup> cần phân biệt với nhồi máu cơ tim đến muộn bằng hình ảnh học tim hoặc đo lại troponin ở lần tái khám.</p>
+      </section>
+
+      <!-- Section 11 -->
+      <section class="content-card" id="sec-11">
+        <h2><span class="sec-num">11</span> Tổn thương cơ tim với động mạch vành không tắc nghẽn (MINOCA)</h2>
+        <p>Định nghĩa <strong>MINOCA</strong> được cập nhật thành <em>“tổn thương cơ tim với động mạch vành không tắc nghẽn” (myocardial injury with non-obstructive coronary arteries)</em>, đóng vai trò là một <strong>chẩn đoán làm việc (working diagnosis)</strong> ở người bệnh nghi ngờ nhồi máu cơ tim nhưng chụp mạch vành không thấy chỗ hẹp ≥50%.<sup class="ref">114–117</sup> Khi nhồi máu cơ tim được khẳng định sau thăm dò tiếp theo, chẩn đoán cuối cùng phải phân loại là nguyên phát, thứ phát hoặc liên quan thủ thuật (Mục 7.2).</p>
+        <p>Ở bệnh nhân MINOCA, hình ảnh nội mạch giúp phát hiện xói mòn/nứt vỡ mảng xơ vữa, huyết khối bám thành hoặc SCAD; thăm dò chức năng xâm lấn phát hiện rối loạn vi mạch hoặc co thắt mạch vành.<sup class="ref">1,117</sup> Các hướng dẫn khuyến cáo chụp CMR lý tưởng trong vòng <strong>2 tuần</strong> sau khởi phát:<sup class="ref">1,62</sup> nhồi máu cơ tim là chẩn đoán cuối cùng ở 22%–27% ca,<sup class="ref">118,119</sup> còn đa số phát hiện chẩn đoán tim không do mạch vành như viêm cơ tim cấp hoặc hội chứng Takotsubo, làm thay đổi chiến lược điều trị.<sup class="ref">120–123</sup></p>
+      </section>
+
+      <!-- Section 12 -->
+      <section class="content-card" id="sec-12">
+        <h2><span class="sec-num">12</span> Triệu chứng của nhồi máu cơ tim</h2>
+        <p>Đau ngực là triệu chứng khởi phát phổ biến nhất của nhồi máu cơ tim cấp với độ nhạy cao tương đương ở cả nam và nữ nhưng không đặc hiệu.<sup class="ref">62,124–128</sup> Một số người bệnh đau thượng vị, lan lên hàm, cổ, cánh tay, lưng hoặc không đau ngực mà chỉ có khó thở, hồi hộp, buồn nôn/nôn.<sup class="ref">129,130</sup> Thuật ngữ <em>“cảm giác khó chịu vùng ngực” (chest discomfort)</em> được ưu tiên hơn và không khuyến khích dùng hai từ “điển hình” / “không điển hình” vì dễ gây chậm trễ chẩn đoán ở nữ giới.<sup class="ref">62,131,132</sup></p>
+        <p>Bệnh nhân STEMI thường đau kéo dài kèm nôn, chóng mặt, vã mồ hôi hơn so với NSTEMI.<sup class="ref">125,133</sup> Chẩn đoán thường chậm trễ hơn và tử vong nội viện cao hơn ở người không đau ngực.<sup class="ref">129,130</sup> Bệnh nhân nhồi máu cơ tim thứ phát ít đau ngực hơn và thường khó thở.<sup class="ref">18</sup> Phụ nữ hay có thêm triệu chứng đau giữa hai xương bả vai, buồn nôn/nôn, khó thở;<sup class="ref">126,134,135</sup> nhồi máu không đau ngực phổ biến hơn ở người cao tuổi và người mắc đái tháo đường.<sup class="ref">136–142</sup></p>
+      </section>
+
+      <!-- Section 13 -->
+      <section class="content-card" id="sec-13">
+        <h2><span class="sec-num">13</span> Điện tâm đồ (ECG)</h2>
+        <p>Điện tâm đồ 12 chuyển đạo vẫn là nền tảng trong chẩn đoán nhồi máu cơ tim, đặc biệt để nhận diện nhanh người bệnh tắc nghẽn động mạch vành cấp cần tái tưới máu tức thì (Hình 9). Chẩn đoán làm việc STEMI đòi hỏi <strong>ST chênh lên mới tại điểm J ở ít nhất hai chuyển đạo liên tiếp</strong>: ≥2,5 mm ở nam &lt;40 tuổi, ≥2 mm ở nam ≥40 tuổi, hoặc ≥1,5 mm ở nữ mọi lứa tuổi tại V2–V3; và/hoặc ≥1 mm ở tất cả các chuyển đạo khác khi không có phì đại thất trái hoặc LBBB (Bảng 5). Nhồi máu thành sau gợi ý bởi ST chênh xuống ≥1 mm ở V1–V3 (khẳng định bằng V7–V9);<sup class="ref">143</sup> nhồi máu thất phải chỉ điểm bởi ST chênh lên ở V3R–V6R.</p>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 9: Các đặc điểm điện tâm đồ của tắc nghẽn động mạch vành cấp</div>
+          <div class="mini-grid" style="margin-bottom:12px;">
+            <div class="mini-card"><span class="code-tag">Biến đổi sớm</span><br /><strong>Sóng T tối cấp</strong> (Hyperacute T-waves): rộng, đối xứng, cao bất cân xứng.</div>
+            <div class="mini-card"><span class="code-tag">Phổ ST chênh lên</span><br />Từ kín đáo đến rõ rệt, phân bố theo vùng tưới máu một nhánh mạch vành.</div>
+            <div class="mini-card"><span class="code-tag">Nhồi máu hoàn tất</span><br />Mất sóng R hoặc xuất hiện sóng Q kèm ST chênh lên kéo dài và/hoặc sóng T âm.</div>
+          </div>
+          <p class="no-indent" style="font-size:13.5px;font-weight:700;color:var(--navy);margin:10px 0 8px;">Các dấu hiệu ECG bổ sung hoặc thay thế gợi ý tắc nghẽn động mạch vành cấp (tương đương STEMI):</p>
+          <div class="mini-grid">
+            <div class="mini-card">ST chênh xuống soi gương (Reciprocal ST-segment depression)</div>
+            <div class="mini-card">ST chênh xuống V1–V4 kèm ST chênh lên thành sau V7–V9</div>
+            <div class="mini-card">Sóng T dạng de Winter</div>
+            <div class="mini-card">Block nhánh trái (LBBB) mới xuất hiện</div>
+            <div class="mini-card">LBBB có biến đổi ST đồng hướng hoặc nghịch hướng quá mức (Tiêu chuẩn Sgarbossa)</div>
+            <div class="mini-card">Loạn nhịp thất kháng trị</div>
+          </div>
+        </div>
+
+        <p>Tới 1 trong 4 bệnh nhân xử trí như NSTEMI thực chất bị tắc hoàn toàn mạch vành thủ phạm.<sup class="ref">50,51,53</sup> Các hình thái tương đương STEMI gồm: block nhánh trái/phải mới kèm thiếu máu cục bộ;<sup class="ref">144</sup> tiêu chuẩn Sgarbossa và Sgarbossa cải tiến (ST/S ≤ −0,25) ở LBBB cũ hoặc tạo nhịp thất;<sup class="ref">145,146</sup> hình thái de Winter;<sup class="ref">147</sup> hội chứng Wellens;<sup class="ref">148</sup> hình thái Aslanger; và dấu hiệu “cờ Nam Phi”.<sup class="ref">52</sup> Trong bệnh lý mạch vành cấp, ST chênh lên thường khu trú theo vùng kèm soi gương, khác với viêm màng ngoài tim hay tái cực sớm.<sup class="ref">149</sup> Định nghĩa kinh điển của sóng Q bệnh lý (≥40 ms và/hoặc sâu ≥25% sóng R) tương quan chặt hơn với nhồi máu xuyên thành trên CMR.<sup class="ref">98,150,151</sup></p>
+
+        <div class="table-wrap">
+          <div class="table-caption">Bảng 5: Các dấu hiệu điện tâm đồ của thiếu máu cục bộ hoặc nhồi máu cơ tim</div>
+          <table>
+            <thead><tr><th style="width:26%;">Đặc điểm</th><th>Mô tả dấu hiệu điện tâm đồ của thiếu máu cục bộ hoặc nhồi máu cơ tim</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ST chênh lên</strong></td><td>ST chênh lên mới tại điểm J ở hai chuyển đạo liên tiếp: ≥1 mm ở mọi chuyển đạo ngoại trừ V2–V3 (≥2,5 mm ở nam &lt;40 tuổi, ≥2 mm ở nam ≥40 tuổi, ≥1,5 mm ở nữ mọi lứa tuổi), không có block nhánh và/hoặc phì đại thất trái</td></tr>
+              <tr><td><strong>ST chênh xuống</strong></td><td>ST chênh xuống ngang hoặc dốc xuống mới ≥0,5 mm tại điểm J ở ≥2 chuyển đạo liên tiếp</td></tr>
+              <tr><td><strong>Sóng T tối cấp</strong></td><td>Sóng T rộng, đối xứng, lớn bất cân xứng so với QRS đi trước ở hai chuyển đạo liên tiếp</td></tr>
+              <tr><td><strong>Sóng T de Winter</strong></td><td>Sóng T cao, đối xứng kèm ST chênh xuống dốc lên ở các chuyển đạo trước tim</td></tr>
+              <tr><td><strong>Sóng T hai pha</strong></td><td>Khởi đầu dương sau đó chuyển sang âm</td></tr>
+              <tr><td><strong>Sóng T đảo ngược</strong></td><td>Sóng T âm mới hoặc biến đổi động học ≥1 mm ở hai chuyển đạo liên tiếp</td></tr>
+              <tr><td><strong>Hội chứng Wellens</strong></td><td>Sóng T hai pha hoặc âm sâu ở V2 và V3</td></tr>
+              <tr><td><strong>Sóng Q bệnh lý</strong></td><td>Thời gian sóng Q ≥40 ms và/hoặc độ sâu ≥25% sóng R ở hai chuyển đạo liên tiếp</td></tr>
+              <tr><td><strong>Tiêu chuẩn Sgarbossa</strong></td><td>Khi có LBBB hoặc tạo nhịp thất: ST chênh lên ≥1 mm đồng hướng QRS; ST chênh xuống ≥1 mm ở V1–V3; ST chênh lên ≥5 mm nghịch hướng QRS</td></tr>
+              <tr><td><strong>Loạn nhịp thất</strong></td><td>Rung thất hoặc nhịp nhanh thất</td></tr>
+            </tbody>
+          </table>
+          <div class="table-footnote">© ESC/ACC/AHA/WHF 2026.</div>
+        </div>
+      </section>
+
+      <!-- Section 14 -->
+      <section class="content-card" id="sec-14">
+        <h2><span class="sec-num">14</span> Dấu ấn sinh học tim</h2>
+        <p>Tổn thương cơ tim cấp là thành phần cốt lõi trong chẩn đoán nhồi máu cơ tim. Troponin tim I hoặc T là dấu ấn ưu tiên hàng đầu nhờ độ đặc hiệu vượt trội,<sup class="ref">6,8</sup> kết hợp ngưỡng URL bách phân vị thứ 99 đặc hiệu theo giới tính trên xét nghiệm siêu nhạy.</p>
+
+        <h3 id="sec-14-1">14.1. Troponin tim</h3>
+        <p>Troponin I (bán thải 2 giờ) và T (bán thải 2–4 giờ) phóng thích vào tuần hoàn dưới dạng phức hợp tam phân và các mảnh tiểu đơn vị.<sup class="ref">152–154</sup> Xét nghiệm siêu nhạy đạt CV ≤10% tại URL bách phân vị thứ 99 đặc hiệu giới và phát hiện troponin ở &gt;50% nam và nữ khỏe mạnh.<sup class="ref">155–157</sup> Cần tra cứu Bảng Tham chiếu IFCC và áp dụng đúng ngưỡng đặc hiệu cho từng bộ xét nghiệm.<sup class="ref">155</sup></p>
+
+        <h4>14.1.1. Xác định giới hạn tham chiếu trên bách phân vị thứ 99</h4>
+        <p>URL bách phân vị thứ 99 ở nữ thấp hơn và ở nam cao hơn URL chung; dùng ngưỡng đặc hiệu giới là bắt buộc để tránh bỏ sót ở nữ giới (ở thế hệ hs-cTnT mới nhất, URL nữ bằng một nửa URL nam).<sup class="ref">158–165</sup> Troponin tăng theo tuổi (1/3 bệnh nhân &gt;75 tuổi nghi NMCT có troponin tăng so với 1/20 ở nhóm &lt;50 tuổi),<sup class="ref">166,167</sup> đòi hỏi xét nghiệm lặp lại và các mô hình dự báo tích hợp tuổi, giới, chức năng thận trong tương lai.<sup class="ref">168</sup></p>
+
+        <h4>14.1.2. Các cân nhắc về mặt phân tích</h4>
+        <p>Tán huyết và biotin làm giảm, còn vi cục fibrin làm tăng kết quả troponin.<sup class="ref">169–172</sup> Kháng thể dị ái (<em>ex vivo</em>) và phức hợp <strong>macrotroponin</strong> (<em>in vivo</em>, bán thải nhiều tuần) gây dương tính giả kéo dài;<sup class="ref">173–175</sup> cần nghi ngờ khi kết quả không khớp lâm sàng hoặc dao động thất thường và kiểm chứng bằng bộ xét nghiệm khác (bất tương hợp cTnI/cTnT hoặc giữa hai xét nghiệm cTnI).<sup class="ref">175–177</sup></p>
+
+        <h4>14.1.3. Xét nghiệm lặp lại nhiều lần (Serial measurements)</h4>
+        <p>Giá trị rất thấp trên xét nghiệm siêu nhạy có thể loại trừ an toàn NMCT chỉ với một lần đo, còn nếu dùng ngưỡng bách phân vị 99 bắt buộc phải đo lặp lại vì độ nhạy lúc nhập viện chỉ ~70% trong 3 giờ đầu.<sup class="ref">66,178–180</sup> Trong NMCT nguyên phát, troponin tăng sau 2–3 giờ, đạt đỉnh 12–24 giờ và kéo dài nhiều ngày/tuần (Hình 10); lưu ý 1/6 ca STEMI đến sớm có thể có troponin dưới URL 99.<sup class="ref">181–183</sup> Sau phẫu thuật tim, đỉnh troponin thường sớm (3–12 giờ), còn đỉnh muộn 12–24 giờ gợi ý biến chứng liên quan thủ thuật.<sup class="ref">42,88,89,184–187</sup></p>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 10: Động học tăng và giảm troponin tim theo thời gian từ khi khởi phát triệu chứng</div>
+          <svg viewBox="0 0 760 270" style="width:100%;height:auto;display:block;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;" role="img" aria-label="Biểu đồ động học troponin tim theo thời gian">
+            <defs>
+              <linearGradient id="tropGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0f766e" stop-opacity="0.25"/>
+                <stop offset="35%" stop-color="#0369a1" stop-opacity="0.35"/>
+                <stop offset="65%" stop-color="#b91c1c" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.22"/>
+              </linearGradient>
+            </defs>
+            <line x1="65" y1="225" x2="725" y2="225" stroke="#475569" stroke-width="1.5"/>
+            <line x1="65" y1="225" x2="65" y2="25" stroke="#475569" stroke-width="1.5"/>
+            <text x="20" y="18" fill="#1e293b" font-size="12" font-weight="700" font-family="Google Sans, sans-serif">Nồng độ troponin tim</text>
+            <line x1="150" y1="45" x2="150" y2="225" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4"/>
+            <text x="150" y="37" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700" font-family="Google Sans, sans-serif">Khởi phát triệu chứng</text>
+            <line x1="65" y1="180" x2="720" y2="180" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="6,4"/>
+            <text x="720" y="175" text-anchor="end" fill="#b91c1c" font-size="11" font-weight="700" font-family="Google Sans, sans-serif">Ngưỡng chẩn đoán (URL 99th)</text>
+            <line x1="65" y1="205" x2="720" y2="205" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3,3"/>
+            <text x="720" y="218" text-anchor="end" fill="#0f766e" font-size="11" font-weight="600" font-family="Google Sans, sans-serif">Ngưỡng phân tầng nguy cơ</text>
+            <path d="M 65 215 L 150 215 C 195 215, 225 180, 255 110 C 275 62, 295 48, 320 48 C 355 48, 385 118, 445 148 C 520 172, 600 178, 700 185 L 700 225 L 65 225 Z" fill="url(#tropGrad)"/>
+            <path d="M 65 215 L 150 215 C 195 215, 225 180, 255 110 C 275 62, 295 48, 320 48 C 355 48, 385 118, 445 148 C 520 172, 600 178, 700 185" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <circle cx="195" cy="195" r="11" fill="#1e3a5f"/><text x="195" y="199" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Google Sans, sans-serif">A</text>
+            <circle cx="248" cy="120" r="11" fill="#0369a1"/><text x="248" y="124" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Google Sans, sans-serif">B</text>
+            <circle cx="315" cy="48" r="11" fill="#0f766e"/><text x="315" y="52" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Google Sans, sans-serif">C</text>
+            <circle cx="405" cy="128" r="11" fill="#b91c1c"/><text x="405" y="132" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Google Sans, sans-serif">D</text>
+            <circle cx="535" cy="168" r="11" fill="#dc2626"/><text x="535" y="172" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Google Sans, sans-serif">E</text>
+            <circle cx="645" cy="180" r="11" fill="#d97706"/><text x="645" y="184" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Google Sans, sans-serif">F</text>
+            <text x="255" y="246" text-anchor="middle" fill="#475569" font-size="12" font-weight="600" font-family="Google Sans, sans-serif">Nhiều giờ (Hours)</text>
+            <text x="465" y="246" text-anchor="middle" fill="#475569" font-size="12" font-weight="600" font-family="Google Sans, sans-serif">Nhiều ngày (Days)</text>
+            <text x="655" y="246" text-anchor="middle" fill="#475569" font-size="12" font-weight="600" font-family="Google Sans, sans-serif">Nhiều tuần (Weeks)</text>
+          </svg>
+          <p class="figure-caption"><strong>Chú thích Hình 10:</strong> <strong>(A)</strong> Thay đổi tuyệt đối nhỏ sớm (&lt;3 giờ). <strong>(B)</strong> Thay đổi lớn hơn (3–12 giờ). <strong>(C)</strong> Thay đổi tối thiểu quanh đỉnh (12–24 giờ). <strong>(D)</strong> Giảm mạnh sau đỉnh. <strong>(E)</strong> Đến muộn nhiều ngày có thể giống tổn thương mạn. <strong>(F)</strong> Mất nhiều tuần để về bình thường.</p>
+        </div>
+
+        <h4>14.1.4. Định nghĩa sự tăng và giảm có ý nghĩa</h4>
+        <p>Đánh giá tăng/giảm có ý nghĩa dựa trên ba yếu tố: thời gian từ khi khởi phát triệu chứng, khoảng thời gian lấy mẫu (khuyến cáo cố định 1 hoặc 2 giờ trong phác đồ nhanh) và nồng độ nền ban đầu (quanh URL 99 dùng delta tuyệt đối đặc hiệu xét nghiệm; nền tăng rõ dùng thay đổi tương đối; nồng độ rất cao có thể không cần chờ động học).<sup class="ref">8,156,188–190</sup></p>
+
+        <h4>14.1.5. Các phác đồ chẩn đoán nhanh (Accelerated diagnostic pathways)</h4>
+        <p>Gồm ba nhóm: loại trừ bằng một mẫu duy nhất, phác đồ lặp lại 0/1 giờ hoặc 0/2 giờ, và phác đồ 0/3 giờ kèm thang điểm lâm sàng.<sup class="ref">1,2,63,191–194</sup> Các ngưỡng phân tầng trong phác đồ nhanh ESC dùng chung cho hai giới để phân loại cấp cứu, không thay thế URL bách phân vị 99 đặc hiệu giới để khẳng định chẩn đoán cuối cùng.<sup class="ref">1</sup></p>
+
+        <h4>14.1.6. Diễn giải troponin tim trong chẩn đoán</h4>
+        <div class="guideline-box">
+          <div class="guideline-box-header">Hộp 6: Nguyên tắc diễn giải troponin tim trong chẩn đoán nhồi máu cơ tim</div>
+          <div class="guideline-box-body">
+            <ul>
+              <li>Luôn diễn giải troponin tim kết hợp bệnh sử, khám thực thể và ECG 12 chuyển đạo.</li>
+              <li>Người đến sớm sau khởi phát có thể chưa tăng troponin ngay cả với xét nghiệm siêu nhạy; cần đo lặp lại.</li>
+              <li>Người có triệu chứng tái diễn hoặc kéo dài bắt buộc đo lặp lại trước khi loại trừ NMCT.</li>
+              <li>Ở bệnh nhân không chọn lọc, tăng troponin phổ biến trong nhiễm khuẩn huyết, bệnh thận, đột quỵ.</li>
+              <li>Bách phân vị 99 ở nữ thấp hơn nam; dùng ngưỡng đặc hiệu giới giúp giảm bỏ sót chẩn đoán ở nữ giới.</li>
+              <li>Tuổi làm tăng cả tỷ lệ NMCT lẫn tỷ lệ tăng troponin nền kéo dài.</li>
+              <li>Khi troponin tăng chưa rõ NMCT, cần đo lặp lại để phân biệt tổn thương cấp và mạn tính.</li>
+              <li>Nghi ngờ nhiễu phân tích khi troponin không khớp lâm sàng và dao động không theo quy luật.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 id="sec-14-2">14.2. Các dấu ấn sinh học thay thế của tổn thương cơ tim</h3>
+        <p>Nếu không có xét nghiệm siêu nhạy, troponin thường vẫn ưu tiên hơn CK-MB; chỉ dùng CK-MB định lượng khối lượng khi không có bất kỳ xét nghiệm troponin nào.<sup class="ref">44,83,157</sup> Dấu ấn mới cMyC có hiệu năng tương đương trong phác đồ nhanh nhưng chưa dùng thường quy.<sup class="ref">195–197</sup></p>
+      </section>
+
+      <!-- Section 15 -->
+      <section class="content-card" id="sec-15">
+        <h2><span class="sec-num">15</span> Chẩn đoán hình ảnh mạch vành và tim</h2>
+        <p>Mặc dù có thể đưa ra chẩn đoán <em>có khả năng cao</em> nhồi máu cơ tim mà không cần hình ảnh học, việc <em>khẳng định</em> chẩn đoán và xác định cơ chế nền đòi hỏi chụp mạch vành và/hoặc chẩn đoán hình ảnh tim.</p>
+
+        <h3 id="sec-15-1">15.1. Chẩn đoán hình ảnh xâm lấn</h3>
+        <h4>15.1.1. Chụp mạch vành xâm lấn</h4>
+        <p>Chụp mạch vành xâm lấn là tiêu chuẩn vàng giúp khẳng định chẩn đoán và xác định bệnh lý mạch vành cấp nền trong NMCT nguyên phát (SCAD 0,1%–4,0%, thuyên tắc 0,2%–13%, co thắt 1%–20%, tái hẹp trong stent 1,0%–6,5%, huyết khối stent 0,6%–0,8%).<sup class="ref">1,2,61,62,198–201</sup> Trong nghi ngờ NMCT thứ phát, chụp mạch hệ thống phát hiện 1/20 ca thực chất là NMCT nguyên phát.<sup class="ref">72,74</sup> Tại nơi không sẵn có chụp mạch xâm lấn hoặc nhóm nguy cơ thấp, hình ảnh học tim hoặc CCTA là lựa chọn thay thế.<sup class="ref">1,9</sup></p>
+
+        <h4>15.1.2. Chẩn đoán hình ảnh nội mạch</h4>
+        <p>IVUS và OCT phát hiện nứt vỡ/xói mòn mảng xơ vữa, huyết khối bám thành, tụ máu trong thành (SCAD), thuyên tắc, tái hẹp/huyết khối stent hoặc co thắt — đặc biệt giá trị khi ~14% bệnh nhân NSTEMI không rõ tổn thương thủ phạm trên chụp mạch thường quy.<sup class="ref">1,117,202–207</sup></p>
+
+        <h4>15.1.3. Thăm dò chức năng xâm lấn</h4>
+        <p>Nghiệm pháp kích thích (acetylcholine/ergonovine) giúp chẩn đoán co thắt mạch vành ở nhóm mạch vành không tắc nghẽn; FFR, RFR, iFR hoặc FFR tính toán giúp xác định hẹp có ý nghĩa chức năng trong nghi ngờ NMCT thứ phát.<sup class="ref">3,208–210</sup></p>
+
+        <h3 id="sec-15-2">15.2. Chẩn đoán hình ảnh không xâm lấn</h3>
+        <p>Siêu âm tim, CMR, CT tim, SPECT và PET giúp khẳng định nhồi máu, đánh giá kích thước, phát hiện biến chứng cơ học và chẩn đoán phân biệt viêm cơ tim, Takotsubo hay bệnh cơ tim.<sup class="ref">211–217</sup></p>
+
+        <h4>15.2.1. Siêu âm tim</h4>
+        <p>Công cụ tại giường thiết yếu (kể cả siêu âm cầm tay) phát hiện rối loạn vận động vùng gần như tức thì, đánh giá LVEF, biến chứng cơ học và chẩn đoán phân biệt.<sup class="ref">211–220</sup> Siêu âm cản âm hoặc CMR hữu ích khi cửa sổ siêu âm hạn chế (nhất là ngay sau phẫu thuật tim).<sup class="ref">221–224</sup></p>
+
+        <h4>15.2.2. Cộng hưởng từ tim (CMR)</h4>
+        <p>CMR đánh giá toàn diện tổn thương hồi phục và không hồi phục qua cine, T2, T2*, tưới máu thì đầu và LGE, phân biệt cấp/mạn, phân giai đoạn mức độ nặng (Hình 11) và chẩn đoán phân biệt trong MINOCA (hiệu quả cao nhất trong 2 tuần đầu, Hình 12).<sup class="ref">224–237</sup></p>
+
+        <div class="figure-card">
+          <div class="figure-title">Hình 11 &amp; Hình 12: Phân giai đoạn tổn thương cơ tim và vai trò của CMR trong NMCT nguyên phát</div>
+          <p class="no-indent" style="font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:8px;">4 giai đoạn tiến triển của NMCT nguyên phát trên CMR (Hình 11 — T2 map, LGE, T2*w):</p>
+          <div class="mini-grid" style="margin-bottom:14px;">
+            <div class="mini-card"><span class="code-tag teal">Giai đoạn 1</span><br /><strong>Phù cơ tim đơn thuần:</strong> Tăng tín hiệu T2 map; chưa có hoại tử (không LGE) và không xuất huyết.</div>
+            <div class="mini-card"><span class="code-tag">Giai đoạn 2</span><br /><strong>Hoại tử cơ tim:</strong> Có cả phù (T2) và hoại tử (LGE); chưa có tắc nghẽn vi mạch hay xuất huyết.</div>
+            <div class="mini-card"><span class="code-tag">Giai đoạn 3</span><br /><strong>Tắc nghẽn vi mạch (MVO):</strong> Lõi giảm tín hiệu trong vùng LGE kèm hoại tử và phù; chưa xuất huyết trên T2*w.</div>
+            <div class="mini-card"><span class="code-tag">Giai đoạn 4</span><br /><strong>Xuất huyết trong cơ tim:</strong> Vùng giảm tín hiệu T2*w kèm MVO, hoại tử và phù — lan rộng ổ nhồi máu.</div>
+          </div>
+          <p class="no-indent" style="font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:8px;">Vai trò phân biệt chẩn đoán và phát hiện biến chứng của CMR (Hình 12):</p>
+          <div class="mini-grid">
+            <div class="mini-card"><strong>Viêm cơ tim cấp:</strong> Phù cơ tim vùng đáy dưới/dưới-bên kèm LGE lớp thượng tâm mạc.</div>
+            <div class="mini-card"><strong>NMCT khu trú:</strong> Phù xuyên thành và LGE xuyên thành tương ứng vùng thành trước-bên giữa.</div>
+            <div class="mini-card"><strong>Hội chứng Takotsubo:</strong> Phù xuyên thành vùng mỏm tương ứng vùng vô động nhưng <em>không có</em> LGE.</div>
+            <div class="mini-card"><strong>NMCT xuyên thành &amp; biến chứng:</strong> Xác định lõi tối MVO, huyết khối thất trái (LAD) hoặc vỡ thành khu trú (giả phình).</div>
+          </div>
+        </div>
+
+        <h4>15.2.3. Chụp cắt lớp vi tính động mạch vành (CCTA)</h4>
+        <p>CCTA có độ phân giải dưới milimét đánh giá mảng xơ vữa, giá trị tiên lượng tương đương chụp mạch xâm lấn ở NSTEMI nguy cơ thấp, giúp phân biệt nguyên phát/thứ phát, đánh giá cầu nối và phát hiện tổn thương cơ tim bằng CT đếm photon hoặc CT ngấm thuốc muộn.<sup class="ref">238–246</sup></p>
+
+        <h4>15.2.4. Y học hạt nhân</h4>
+        <p>SPECT và PET đánh giá tưới máu và cơ tim sống nhưng hạn chế ở nhồi máu dưới nội tâm mạc; kết hợp CT/CMR mở rộng hình ảnh học phân tử.<sup class="ref">247–251</sup></p>
+      </section>
+
+      <!-- Section 16 -->
+      <section class="content-card" id="sec-16">
+        <h2><span class="sec-num">16</span> Các tình huống đặc biệt</h2>
+        <p>Chẩn đoán nhồi máu cơ tim cấp có thể gặp nhiều thách thức khi triệu chứng, ECG, dấu ấn sinh học tim hoặc rối loạn vận động vùng khó diễn giải — như trong nhồi máu cơ tim tái phát sớm, bệnh lý nguy kịch, phẫu thuật gần đây hoặc can thiệp tim cấu trúc. Tăng dấu ấn sinh học tim trong suy tim, bệnh thận hoặc điều trị ung thư có thể phản ánh tổn thương không do thiếu máu cục bộ, thường đòi hỏi đánh giá cẩn trọng và chẩn đoán hình ảnh đa phương thức để khẳng định.</p>
+
+        <h3 id="sec-16-1">16.1. Nhồi máu cơ tim tái phát</h3>
+        <p>Chẩn đoán nhồi máu cơ tim mới trong tháng đầu tiên sau biến cố chỉ điểm gặp nhiều khó khăn vì biến đổi ECG, dấu ấn sinh học và hình ảnh học có thể chỉ phản ánh bất thường tồn dư.<sup class="ref">252–255</sup> Triệu chứng tái phát khá phổ biến<sup class="ref">256</sup> nhưng có thể do biến chứng của đợt nhồi máu ban đầu như viêm màng ngoài tim, chấn thương ngực sau hồi sinh tim phổi hoặc suy tim; ngoài ra khoảng 10% nam và 16% nữ mô tả triệu chứng tái phát khác với lần đầu.<sup class="ref">257</sup> ST chênh lên hoặc T âm kéo dài có thể do phình thất hoặc viêm màng ngoài tim,<sup class="ref">258</sup> trong khi troponin tim thường duy trì tăng nhiều tuần nên cần đo lặp lại để phát hiện xu hướng tăng mới gợi ý tái phát.<sup class="ref">258,259</sup> Dùng CK-MB chỉ tăng chi phí mà không giúp làm rõ chẩn đoán.<sup class="ref">44,260</sup> Chụp mạch vành thường cần thiết để khẳng định tái phát và phân biệt nguyên phát với liên quan thủ thuật trong vòng 30 ngày (Mục 7); CMR giúp phát hiện nhiều ổ nhồi máu khác nhau.<sup class="ref">261</sup> Nhồi máu cơ tim tái phát sớm vẫn được phân loại theo cơ chế nền chứ không dùng mã chẩn đoán riêng (Bảng 4).</p>
+
+        <h3 id="sec-16-2">16.2. Suy tim</h3>
+        <p>Tổn thương cơ tim không kèm nhồi máu rất phổ biến trong suy tim cấp và mạn tính do rối loạn chức năng tâm thu và tâm trương.<sup class="ref">262</sup> Tới 90% bệnh nhân suy tim cấp có troponin tim T trên URL, dễ bị hiểu nhầm là nhồi máu cơ tim do chồng lấp triệu chứng.<sup class="ref">262,263</sup> Tăng troponin có thể do thiếu máu cục bộ, mất cân bằng cung – cầu (giảm oxy máu, tụt huyết áp, nhịp nhanh), chết tế bào theo chương trình (apoptosis), tự thực bào (autophagy), căng giãn cơ học do tăng tiền gánh thất trái, thâm nhiễm, viêm hoặc cơ chế thần kinh – thể dịch.<sup class="ref">264,265</sup> Troponin tim tăng mang ý nghĩa tiên lượng và phản ánh mức độ nặng của suy tim.<sup class="ref">266–268</sup> Khuyến cáo lâm sàng đề nghị đo troponin tim và làm ECG ngay lúc nhập viện ở mọi ca suy tim mới khởi phát hoặc suy tim cấp,<sup class="ref">269</sup> xét nghiệm lặp lại để phân biệt tổn thương cấp và mạn,<sup class="ref">71</sup> và so sánh hình ảnh học mới với phim cũ vì CAD và rối loạn vận động vùng thường sẵn có ở bệnh nhân suy tim.</p>
+
+        <h3 id="sec-16-3">16.3. Bệnh thận mạn tính (CKD)</h3>
+        <p>Bệnh thận mạn tính (CKD) rất phổ biến ở người bệnh nhồi máu cơ tim và làm xấu đi rõ rệt tiên lượng.<sup class="ref">270,271</sup> Nồng độ troponin tim thường tăng nhưng ổn định ở bệnh nhân CKD,<sup class="ref">272</sup> phản ánh tổn thương cơ tim mạn do bệnh tim đồng mắc (hội chứng tim – thận – chuyển hóa) và/hoặc giảm thanh thải qua lọc cầu thận;<sup class="ref">273–276</sup> không bao giờ được coi nhẹ troponin tăng ở CKD chỉ là do giảm đào thải.<sup class="ref">277,278</sup> Bệnh nhân CKD có tỷ lệ tăng troponin cao gấp 3 lần (cTnT 70% vs 24%; cTnI 47% vs 16%) và tỷ lệ tăng troponin tăng gấp 6 lần khi eGFR giảm từ ≥90 xuống &lt;30 mL/phút/1,73 m², song một nửa số ca tăng troponin chỉ là tổn thương cơ tim không nhồi máu.<sup class="ref">272,279–281</sup> Lộ trình chẩn đoán ở CKD vẫn giống người không CKD (Mục 7.2); hình ảnh học rất cần thiết để khẳng định và cần cân nhắc hợp lý nguy cơ thuốc cản quang vốn thường bị thổi phồng quá mức.<sup class="ref">282,283</sup></p>
+
+        <h3 id="sec-16-4">16.4. Bệnh lý nguy kịch (Critical illness)</h3>
+        <p>Bệnh lý nguy kịch tạo gánh nặng lớn cho hệ tim mạch, có thể gây NMCT nguyên phát hoặc phổ biến hơn là tổn thương cơ tim cấp / NMCT thứ phát.<sup class="ref">284</sup> NMCT là một trong những chẩn đoán bị bỏ sót nhiều nhất ở ICU (1/4 bệnh nhân nguy kịch có bệnh tim mạch nền bị NMCT chưa nhận diện), triệu chứng thường bị che lấp do an thần và gần 40% có tổn thương cơ tim kèm biến đổi ECG.<sup class="ref">285–291</sup> Rối loạn chức năng thất trái gặp ở ~25% bệnh nhân ICU (đa số hồi phục) và Takotsubo gặp ~1,5%.<sup class="ref">292–295</sup> Chăm sóc đa chuyên khoa có bác sĩ tim mạch tham gia là thiết yếu để cân nhắc chụp mạch vành khẩn cấp hay trì hoãn.<sup class="ref">296,297</sup></p>
+
+        <h3 id="sec-16-5">16.5. Phẫu thuật ngoài tim</h3>
+        <p>Đa số biến cố nhồi máu cơ tim sau phẫu thuật ngoài tim xảy ra trong 2 ngày đầu và tới 2/3 bệnh nhân không có triệu chứng thiếu máu cục bộ do an thần và thuốc giảm đau.<sup class="ref">298,299</sup> Tổn thương cơ tim chu phẫu (PMI) gặp ở ~1/8 bệnh nhân phẫu thuật nguy cơ cao (trong đó 1/20 là NMCT nguyên phát), còn phân nhóm MINS gắn với tử vong 30 ngày cao gấp 8 lần.<sup class="ref">76,298,300–302</sup> Vì tới 40% bệnh nhân có bệnh tim mạch/yếu tố nguy cơ đã tăng troponin nền trước mổ, bắt buộc đo giá trị nền trước mổ nếu có kế hoạch theo dõi troponin sau mổ.<sup class="ref">303,304</sup></p>
+
+        <h3 id="sec-16-6">16.6. Can thiệp tim cấu trúc</h3>
+        <p>Can thiệp tim cấu trúc (TAVI, M-TEER, đóng lỗ thông vách, bít tiểu nhĩ trái) có thể gây NMCT do rối loạn huyết động, tắc lỗ ĐMV do lá van (0,7% ở TAVI, tử vong cao) hoặc thuyên tắc (1%, và tới 18% có LGE mới dạng thiếu máu cục bộ trên CMR).<sup class="ref">305–308</sup> Tổn thương cơ tim sau TAVI gặp ở 66%–100% bệnh nhân;<sup class="ref">309–312</sup> không dùng dấu ấn sinh học đơn độc mà áp dụng đúng tiêu chuẩn NMCT liên quan thủ thuật (Mục 7.2.3) đòi hỏi bằng chứng hình ảnh mất cơ tim sống mới.</p>
+
+        <h3 id="sec-16-7">16.7. Tim mạch – Ung thư (Cardio-oncology)</h3>
+        <p>Bệnh nhân hóa trị (nhất là anthracycline hoặc thuốc ức chế điểm kiểm soát miễn dịch) dễ bị viêm cơ tim, rối loạn chức năng tim và huyết khối tắc mạch giả lập hoặc khởi phát NMCT.<sup class="ref">313</sup> Khuyến cáo theo dõi troponin lặp lại và dùng hình ảnh học tim để khẳng định/loại trừ; ngoài xơ vữa huyết khối, co thắt và thuyên tắc mạch vành phổ biến hơn ở bệnh nhân ung thư.<sup class="ref">314–317</sup></p>
+      </section>
+
+      <!-- Section 17 -->
+      <section class="content-card" id="sec-17">
+        <h2><span class="sec-num">17</span> Ý nghĩa đối với người bệnh, dự phòng thứ phát và phục hồi chức năng tim mạch</h2>
+        <p>Chẩn đoán chính xác nhồi máu cơ tim ảnh hưởng sâu sắc đến tiên lượng, tâm lý, xã hội, tài chính, bảo hiểm và nghề nghiệp của người bệnh cùng gia đình.<sup class="ref">318–328</sup> Khi bác sĩ còn phân vân trong chẩn đoán, kết cục của người bệnh xấu hơn.<sup class="ref">329</sup> Tinh gọn phân loại thành nguyên phát, thứ phát và liên quan thủ thuật giúp cả thầy thuốc và người bệnh hiểu rõ chẩn đoán, cá thể hóa tài liệu giáo dục sức khỏe và thúc đẩy chuyển gửi bệnh nhân (kể cả nhóm NMCT thứ phát có CAD) vào chương trình phục hồi chức năng tim mạch.<sup class="ref">330–336</sup></p>
+      </section>
+
+      <!-- Section 18 -->
+      <section class="content-card" id="sec-18">
+        <h2><span class="sec-num">18</span> Ý nghĩa đối với y tế công cộng và phân loại bệnh tật (ICD-11)</h2>
+        <p>UDMI lần 4 chưa đồng bộ với mã ICD-10 khiến dưới 20% bệnh nhân típ 2 nhận được mã nhồi máu cơ tim trong thống kê quốc gia.<sup class="ref">40,73,337,338</sup> Phối hợp với WHO, UDMI lần 5 thiết lập bộ mã ICD-11 riêng biệt (Bảng 4) phân biệt STEMI (<code>BA41.0</code>) và NSTEMI (<code>BA41.1</code>), kết hợp ký tự thứ 6 định danh căn nguyên nguyên phát (<code>1–9</code>), thứ phát (<code>A</code>), liên quan thủ thuật qua da (<code>B</code>) hoặc phẫu thuật tim hở (<code>C</code>), cùng mã <code>BA50</code> cho NMCT chưa được nhận diện — phục vụ dịch tễ học, hoạch định cấp cứu tái tưới máu và so sánh chất lượng chăm sóc toàn cầu.</p>
+      </section>
+
+      <!-- Section 19 -->
+      <section class="content-card" id="sec-19">
+        <h2><span class="sec-num">19</span> Ý nghĩa và điều chỉnh cho các cơ sở y tế nguồn lực hạn chế</h2>
+        <p>Năm 2021, toàn cầu ghi nhận 31,9 triệu ca mắc mới bệnh tim thiếu máu cục bộ (+31,8% so với 2010), chủ yếu tại các nước thu nhập thấp và trung bình (LMICs).<sup class="ref">339–341</sup> Nhiều cơ sở nguồn lực hạn chế chưa sẵn có troponin siêu nhạy, ECG hay chụp mạch vành.<sup class="ref">9,342–350</sup> Giải pháp gồm xét nghiệm troponin tại giường chi phí hợp lý, đọc ECG qua telemedicine và giáo dục cộng đồng.<sup class="ref">9</sup> Khi không có dấu ấn sinh học hay hình ảnh học tim, áp dụng tiêu chuẩn chẩn đoán giả định tại Hộp 7.<sup class="ref">351</sup></p>
+
+        <div class="guideline-box">
+          <div class="guideline-box-header">Hộp 7: Tiêu chuẩn chẩn đoán nhồi máu cơ tim tại cơ sở nguồn lực hạn chế (không có xét nghiệm dấu ấn sinh học và hình ảnh học tim)</div>
+          <div class="guideline-box-body">
+            <p><strong>Chẩn đoán được giả định (presumed)</strong> ở người bệnh có triệu chứng phù hợp với thiếu máu cục bộ cơ tim cấp khi có một hoặc nhiều đặc điểm sau:</p>
+            <ul>
+              <li>Biến đổi thiếu máu cục bộ mới trên điện tâm đồ.</li>
+              <li>Xuất hiện sóng Q bệnh lý.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 20 -->
+      <section class="content-card" id="sec-20">
+        <h2><span class="sec-num">20</span> Ý nghĩa của định nghĩa đối với nghiên cứu</h2>
+        <p>Phân loại mới giúp chuẩn hóa đánh giá phác đồ chẩn đoán nhanh, thúc đẩy nghiên cứu ứng dụng AI/học máy trong diễn giải ECG – troponin,<sup class="ref">352–362</sup> mở đường cho thử nghiệm điều trị cá thể hóa theo từng căn nguyên mạch vành cấp (như SCAD, co thắt mạch vành)<sup class="ref">363</sup> và lựa chọn đúng đối tượng NMCT thứ phát.<sup class="ref">352,364</sup> Thống nhất tiêu chuẩn NMCT liên quan thủ thuật giữa PCI và CABG giúp so sánh công bằng các chiến lược tái tưới máu trong thử nghiệm lâm sàng.<sup class="ref">48,365,366</sup></p>
+
+        <div class="guideline-box">
+          <div class="guideline-box-header">Hộp 8: Khuyến nghị cho các nghiên cứu tiếp theo</div>
+          <div class="guideline-box-body">
+            <p><strong>Nghiên cứu thúc đẩy áp dụng trong thực hành:</strong></p>
+            <ul>
+              <li>Đánh giá tác động của triển khai UDMI lần 5 lên tỷ lệ mắc mới NMCT trên các hệ thống y tế toàn cầu.</li>
+              <li>Đánh giá tác động lên việc sử dụng hình ảnh học tim trong NMCT nguyên phát, thứ phát và liên quan thủ thuật.</li>
+              <li>So sánh điều trị và kết cục NMCT nguyên phát phân tầng theo căn nguyên mạch vành nền.</li>
+              <li>Đánh giá tác động của tiêu chuẩn mới cho NMCT thứ phát lên điều trị, quản lý và kết cục.</li>
+              <li>Làm rõ ý nghĩa tiên lượng và chất lượng cuộc sống sau NMCT liên quan thủ thuật; so sánh can thiệp mạch vành với phẫu thuật tim.</li>
+            </ul>
+            <p><strong>Nghiên cứu tạo tri thức mới về điện tâm đồ và dấu ấn sinh học:</strong></p>
+            <ul>
+              <li>Đánh giá chiến lược tích hợp AI và học máy (ECG và dấu ấn sinh học tim) lên độ chính xác và tính kịp thời.</li>
+              <li>Nghiên cứu sâu khác biệt theo giới trong sinh lý bệnh và tác động của ngưỡng troponin đặc hiệu giới.</li>
+              <li>Xây dựng URL troponin tim có tính đến tuổi, giới và chức năng thận.</li>
+              <li>Đánh giá hiệu quả lâm sàng và chi phí – hiệu quả của xét nghiệm hs-cTn tại giường (cộng đồng, xe cấp cứu, bệnh viện).</li>
+              <li>Xác định lợi ích của đo troponin thường quy sau thủ thuật tim; đánh giá các ngưỡng bội số URL sau biến chứng thủ thuật; và tiêu chuẩn phân biệt tổn thương cơ tim mạn tính.</li>
+            </ul>
+            <p><strong>Nghiên cứu tạo tri thức mới về chẩn đoán hình ảnh:</strong></p>
+            <ul>
+              <li>So sánh hiệu năng siêu âm tim và CMR trong nghi ngờ NMCT thứ phát và liên quan thủ thuật.</li>
+              <li>Xác định giá trị của CCTA (± đặc trưng hóa mảng xơ vữa) và CT đếm photon ngấm i-ốt muộn.</li>
+              <li>Xác định vai trò thăm dò sinh lý xâm lấn trong NMCT thứ phát và hình ảnh học tim trong tổn thương cơ tim mạn tính chưa rõ bệnh tim mạch.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sections 21-24 -->
+      <section class="content-card" id="sec-21">
+        <h2><span class="sec-num">21–24</span> Bảng bằng chứng, Khả dụng dữ liệu, Tác giả &amp; Phụ lục</h2>
+        <p class="no-indent"><strong>21. Bảng bằng chứng (Evidence tables):</strong> Có sẵn trực tuyến trên <em>European Heart Journal</em> (<a href="https://doi.org/10.1093/eurheartj/ehag101" target="_blank" rel="noopener" style="color:var(--accent-red);font-weight:600;">doi:10.1093/eurheartj/ehag101</a>).</p>
+        <p class="no-indent"><strong>22. Khả dụng dữ liệu (Data availability):</strong> Không có dữ liệu mới nào được tạo ra hoặc phân tích trong khuôn khổ tài liệu đồng thuận này.</p>
+
+        <details class="info-accordion">
+          <summary>23. Thông tin đơn vị công tác của các Tác giả / Thành viên Nhóm Đặc nhiệm</summary>
+          <div class="accordion-body">
+            <ul style="margin:0;padding-left:20px;">
+              <li><strong>Nicholas L. Mills</strong> (Chủ tịch ESC): The University of Edinburgh, Royal Infirmary of Edinburgh, Vương quốc Anh.</li>
+              <li><strong>L. Kristin Newby</strong> (Đồng Chủ tịch ACC/AHA): Duke Clinical Research Institute, Duke Health, Durham, NC, Hoa Kỳ.</li>
+              <li><strong>Sarah Zaman</strong> (Đồng Chủ tịch WHF): The University of Sydney &amp; Westmead Hospital, New South Wales, Úc.</li>
+              <li><strong>Wael A. Almahmeed:</strong> Cleveland Clinic, Abu Dhabi, UAE.</li>
+              <li><strong>Chiara Bucciarelli-Ducci:</strong> Royal Brompton and Harefield Hospitals, Imperial College London &amp; Kings College London, Anh.</li>
+              <li><strong>Monica M. Colvin:</strong> University of Michigan, Ann Arbor, MI, Hoa Kỳ.</li>
+              <li><strong>George D. Dangas:</strong> Mount Sinai Medical Center, New York, NY, Hoa Kỳ.</li>
+              <li><strong>Holli A. DeVon:</strong> University of California Los Angeles (UCLA), Hoa Kỳ.</li>
+              <li><strong>Rohan Dharmakumar:</strong> Indiana University School of Medicine, Indianapolis, IN, Hoa Kỳ.</li>
+              <li><strong>Thomas A. Gaziano:</strong> Brigham and Women’s Hospital &amp; Harvard Medical School, Boston, MA, Hoa Kỳ.</li>
+              <li><strong>Derek J. Hausenloy:</strong> Duke-NUS Medical School &amp; National Heart Centre Singapore; University College London, Anh.</li>
+              <li><strong>Mohamed Jeilan:</strong> Aga Khan University Hospital, Nairobi, Kenya.</li>
+              <li><strong>Konstantinos C. Koskinas:</strong> Bern University Hospital, Inselspital, Bern, Thụy Sĩ.</li>
+              <li><strong>Bertil Lindahl:</strong> Uppsala University, Uppsala, Thụy Điển.</li>
+              <li><strong>Zuzana Motovska:</strong> Charles University, Prague, Cộng hòa Séc.</li>
+              <li><strong>Maria Rubini Gimenez:</strong> CNIC, Madrid &amp; Ascires Biomedical Group, Valencia, Tây Ban Nha.</li>
+              <li><strong>Ana María Salvati:</strong> Clínica Modelo de Morón &amp; Argentine Society of Cardiology, Buenos Aires, Argentina.</li>
+              <li><strong>Jacqueline E. Tamis-Holland:</strong> Cleveland Clinic, Cleveland, OH, Hoa Kỳ.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="info-accordion">
+          <summary>24. Phụ lục: Cơ quan phê duyệt, Ủy ban ESC CPG, Đại diện WHF &amp; 54 Hội Tim mạch Quốc gia ESC</summary>
+          <div class="accordion-body">
+            <p class="no-indent"><strong>Phê duyệt chính thức:</strong> Ủy ban Hướng dẫn Thực hành Lâm sàng ESC (thay mặt Ban Chấp hành ESC), Ban Chủ tịch ACC, Ban Điều hành AHA và Ban Điều hành WHF.</p>
+            <p class="no-indent"><strong>Thành viên Ủy ban ESC CPG và đại diện WHF:</strong> Marianna Adamo, Suleman Aktaa, Folkert W. Asselbergs, Michael A. Borger, Giuseppe Boriani, Margarita Brida, Robert A. Byrne, Estelle Gandjbakhch, Bettina Heidecker, Anja Hennemuth, Borja Ibanez, Stefan James, Ulf Landmesser, Gregory Y.H. Lip, John William McEvoy, Borislava Mihaylova, Inge Moelgaard, Jagat Narula, Lis Neubeck, Eva Prescott, Bianca Rocca, Xavier Rossello, Anna Sannino, Felix C. Tanner, Katja Zeppenfeld.</p>
+            <p class="no-indent" style="margin-bottom:0;"><strong>Các Hội Tim mạch Quốc gia ESC tham gia phản biện:</strong> 54 Hội Tim mạch Quốc gia thuộc khu vực Châu Âu, Địa Trung Hải và Trung Á (từ Albania đến Uzbekistan).</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Section 25 -->
+      <section class="content-card" id="sec-25">
+        <h2><span class="sec-num">25</span> Tài liệu tham khảo</h2>
+        <p>Tài liệu gốc trích dẫn đầy đủ <strong>366 tài liệu tham khảo khoa học</strong> (trang 5948–5958, <em>European Heart Journal</em> 2026;47:5911–5958). Dưới đây là các khuyến cáo và công trình nền tảng cốt lõi; toàn văn danh mục 366 trích dẫn có thể tra cứu trực tiếp qua <a href="https://doi.org/10.1093/eurheartj/ehag101" target="_blank" rel="noopener" style="color:var(--accent-red);font-weight:600;">https://doi.org/10.1093/eurheartj/ehag101</a>.</p>
+        <ol style="font-size:13.6px;line-height:1.6;color:var(--text-secondary);">
+          <li>Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–826.</li>
+          <li>Rao SV, O’Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the management of patients with acute coronary syndromes. <em>Circulation</em> 2025;151:e771–862.</li>
+          <li>Vrints C, Andreotti F, Koskinas KC, et al. 2024 ESC Guidelines for the management of chronic coronary syndromes. <em>Eur Heart J</em> 2024;45:3415–537.</li>
+          <li>WHO/ISFC Task Force. Nomenclature and criteria for diagnosis of ischemic heart disease. <em>Circulation</em> 1979;59:607–9.</li>
+          <li>Alpert JS, Thygesen K, Antman E, Bassand JP. Myocardial infarction redefined (First UDMI). <em>J Am Coll Cardiol</em> 2000;36:959–69.</li>
+          <li>Thygesen K, Alpert JS, White HD. Universal definition of myocardial infarction (2007). <em>Eur Heart J</em> 2007;28:2525–38.</li>
+          <li>Thygesen K, Alpert JS, Jaffe AS, et al. Third universal definition of myocardial infarction (2012). <em>J Am Coll Cardiol</em> 2012;60:1581–98.</li>
+          <li>Thygesen K, Alpert JS, Jaffe AS, et al. Fourth universal definition of myocardial infarction (2018). <em>Circulation</em> 2018;138:e618–51.</li>
+          <li>Lindahl B, Mills NL. A new clinical classification of acute myocardial infarction. <em>Nat Med</em> 2023;29:2200–5 (Trích dẫn số 39).</li>
+          <li>Devereaux PJ, Lamy A, Chan MTV, et al. High-sensitivity troponin I after cardiac surgery and 30-day mortality. <em>N Engl J Med</em> 2022;386:827–36 (Trích dẫn số 42).</li>
+          <li>Boeddinghaus J, Bularga A, Taggart C, et al. Implications of a new clinical classification of acute myocardial infarction. <em>Eur Heart J Acute Cardiovasc Care</em> 2025;14:131–41 (Trích dẫn số 74).</li>
+          <li>Daniels LB, Mueller C, Giannitsis E, et al. Establishing reference values for cardiac troponin T hs gen 6 assay: REF-TSIX global reference study. <em>Clin Chem</em> 2026;72:488–502 (Trích dẫn số 165).</li>
+          <li>Kumar A, Connelly K, Vora K, et al. Canadian Cardiovascular Society classification of acute atherothrombotic MI based on stages of tissue injury severity. <em>Can J Cardiol</em> 2024;40:1–14 (Trích dẫn số 232).</li>
+          <li>Carson JL, Brooks MM, Hebert PC, et al. Restrictive or liberal transfusion strategy in myocardial infarction and anemia (MINT Trial). <em>N Engl J Med</em> 2023;389:2446–56 (Trích dẫn số 352).</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <script>
+    (function () {
+      const progressBar = document.getElementById('progressBar');
+      const progressText = document.getElementById('progressText');
+      const mobileProgressFill = document.getElementById('mobileProgressFill');
+      const mobileProgressText = document.getElementById('mobileProgressText');
+      const backToTop = document.getElementById('backToTop');
+
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+      const mobileTocBtn = document.getElementById('mobileTocBtn');
+      const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const sections = tocLinks
+        .map(link => {
+          const id = link.getAttribute('href').slice(1);
+          const el = document.getElementById(id);
+          return el ? { id, el, link } : null;
+        })
+        .filter(Boolean);
+
+      function openDrawer() {
+        sidebar.classList.add('open');
+        sidebarOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      if (mobileTocBtn) mobileTocBtn.addEventListener('click', openDrawer);
+      if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeDrawer);
+      if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeDrawer);
+
+      tocLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 1024) closeDrawer();
+        });
+      });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      let ticking = false;
+      function updateOnScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+        progressBar.style.width = pct + '%';
+        progressText.textContent = pct + '%';
+        if (mobileProgressFill) mobileProgressFill.style.width = pct + '%';
+        if (mobileProgressText) mobileProgressText.textContent = pct + '%';
+
+        if (backToTop) {
+          backToTop.classList.toggle('visible', scrollTop > 400);
+        }
+
+        const offset = 130;
+        let current = sections[0];
+        for (let i = 0; i < sections.length; i++) {
+          const rect = sections[i].el.getBoundingClientRect();
+          if (rect.top <= offset) {
+            current = sections[i];
+          } else {
+            break;
+          }
+        }
+        if (docHeight > 0 && scrollTop >= docHeight - 10) {
+          current = sections[sections.length - 1];
+        }
+
+        tocLinks.forEach(l => l.classList.remove('active'));
+        if (current) {
+          current.link.classList.add('active');
+          const nav = current.link.closest('.toc-nav');
+          if (nav) {
+            const linkTop = current.link.offsetTop;
+            const linkBottom = linkTop + current.link.offsetHeight;
+            if (linkTop < nav.scrollTop + 20) {
+              nav.scrollTop = Math.max(0, linkTop - 24);
+            } else if (linkBottom > nav.scrollTop + nav.clientHeight - 20) {
+              nav.scrollTop = linkBottom - nav.clientHeight + 24;
+            }
+          }
+        }
+
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateOnScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', updateOnScroll);
+      updateOnScroll();
+    })();
+  </script>
+</body>
+</html>
